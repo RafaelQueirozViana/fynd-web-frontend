@@ -5,16 +5,15 @@ import Button from "../../Components/Button/Button";
 import "./admin.css";
 import ItemsListContainer from "../../Components/ItemsSection/ItemsListContainer";
 import RegisterItemPopup from "./Components/FormPopup/RegisterItemPopup";
-import useObjects from "../../hooks/useObjects"
+import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 
 const statusList = ["aguardando dono", "devolvido"];
 
 export default function Admin() {
-  const {objectsList, objectsError, isObjectsLoading } = useObjects(); 
+  const { objectsList, objectsError, isObjectsLoading } = useObjects();
   const [status, setStatus] = useState("aguardando dono");
-  const {isPopupOpen, togglePopupOpen} = usePopup();
-
+  const { isPopupOpen, togglePopupOpen } = usePopup();
 
   return (
     <>
@@ -37,23 +36,31 @@ export default function Admin() {
       </section>
 
       <section className="objects-display">
-        <ItemsListContainer selectedFilter={status} orderBy="status" itemsList={objectsList} >
-          <div className="buttons-container">
-            <Button text="Deletar" subclass="delete-btn" />
-            <Button text="Alterar status" />
-          </div>
-        </ItemsListContainer>
+        <ItemsListContainer
+          selectedFilter={status}
+          orderBy="status"
+          itemsList={objectsList}
+          renderExtraContent={(item) => (
+            <div className="buttons-container">
+              <Button
+                text="Deletar"
+                onClick={() => console.log(item.id)}
+                subclass="delete-btn"
+              />
+              <Button text="Alterar status" />
+            </div>
+          )}
+        ></ItemsListContainer>
       </section>
 
-    {isPopupOpen != true ? null : (
-      <aside className="objects-update-popup">
-        <RegisterItemPopup
-          isPopupOpen={isPopupOpen}
-          togglePopup={togglePopupOpen}
-        />
-      </aside>
-    )}
-
+      {isPopupOpen != true ? null : (
+        <aside className="objects-update-popup">
+          <RegisterItemPopup
+            isPopupOpen={isPopupOpen}
+            togglePopup={togglePopupOpen}
+          />
+        </aside>
+      )}
     </>
   );
 }

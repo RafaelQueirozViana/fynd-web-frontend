@@ -1,8 +1,11 @@
 import React from "react";
 
-export default function ItemCard({ item, onItemClick, extraContent }) {
+export default function ItemCard({ item, onCardClick, renderExtraContent }) {
   return (
-    <div className="object-card" onClick={onItemClick?  () => onItemClick(item) : () => console.log("not clicable!")}>
+    <div
+      className="object-card"
+      onClick={onCardClick ? () => onCardClick(item) : () => undefined}
+    >
       <div
         className="object-image"
         style={{ backgroundImage: `url(${item.imagemUrl})` }}
@@ -13,7 +16,7 @@ export default function ItemCard({ item, onItemClick, extraContent }) {
         <p className="found-location">Encontrada em: {item.encontradoEm}</p>
       </div>
 
-      {extraContent ? extraContent  : null}
+      {renderExtraContent ? renderExtraContent(item) : null}
     </div>
   );
 }

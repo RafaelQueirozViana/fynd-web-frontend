@@ -10,21 +10,26 @@ import ItemViewerPopup from "./Components/ItemViewer/ItemViewerPopup";
 import usePopup from "../../hooks/usePopup";
 
 export default function Home() {
-
   // Category and objects list states
-  const {categoriesList, currentCategory, setCurrentCategory, categoryError, isCategoriesLoading, } = useCategories("todas");
+  const {
+    categoriesList,
+    currentCategory,
+    setCurrentCategory,
+    categoryError,
+    isCategoriesLoading,
+  } = useCategories("todas");
 
-  const {objectsList, objectsError, isObjectsLoading} = useObjects();
+  const { objectsList, objectsError, isObjectsLoading } = useObjects();
 
   // Item viewer Popup State and selected object state
-  const {isPopupOpen, togglePopupOpen} = usePopup();
-  const [selectedObject, setSelectedObject] = useState(null); 
-  
+  const { isPopupOpen, togglePopupOpen } = usePopup();
+  const [selectedObject, setSelectedObject] = useState(null);
+
   // This toggle function is used for the item card on click will execulte this function, that change the selectedObject state and also define true or false for the popup open
-  function toggleItemViewer(itemOnView)  {
-      togglePopupOpen(); // execulting the normal popup hook to set true or false for the 'popupOpen'
-      setSelectedObject(itemOnView) // getting the item object as parameter provided by itemCard click execultion and setting this value on selectedObject state
-  }  
+  function toggleItemViewer(itemOnView) {
+    togglePopupOpen(); // execulting the normal popup hook to set true or false for the 'popupOpen'
+    setSelectedObject(itemOnView); // getting the item object as parameter provided by itemCard click execultion and setting this value on selectedObject state
+  }
 
   const objetoTeste = {
     nome: "string",
@@ -37,7 +42,7 @@ export default function Home() {
     status: "AGUARDANDO_DONO",
   };
 
-  return ( 
+  return (
     <>
       <section className="top-section">
         <div className="text-box">
@@ -49,13 +54,17 @@ export default function Home() {
             Itens encontrados no campus ficam guardados aqui. Ache o seu,
             confirme que é dono e retire na secretaria.
           </p>
-          <SearchInput id="find-item-input" type="text" placeholder="Procure itens perdidos pelo nome" />
+          <SearchInput
+            id="find-item-input"
+            type="text"
+            placeholder="Procure itens perdidos pelo nome"
+          />
         </div>
       </section>
 
       <section className="categories-section">
         <FilterContainer
-          filtersList={["todas",...categoriesList]}
+          filtersList={["todas", ...categoriesList]}
           currentFilter={currentCategory}
           setFilter={setCurrentCategory}
         />
@@ -73,27 +82,20 @@ export default function Home() {
           selectedFilter={currentCategory}
           itemsList={objectsList}
           orderBy="categoria"
-          onItemClick={toggleItemViewer}
-       
-          
+          onCardClick={toggleItemViewer}
         />
       </section>
 
-{selectedObject == null ? null: (
- <aside className="focus-object-popup">
-        <ItemViewerPopup
-          isPopupOpen={isPopupOpen}
-          togglePopupOpen={toggleItemViewer}
-          item={selectedObject}
-        />
-      </aside>
+      {selectedObject == null ? null : (
+        <aside className="focus-object-popup">
+          <ItemViewerPopup
+            isPopupOpen={isPopupOpen}
+            togglePopupOpen={toggleItemViewer}
+            item={selectedObject}
+          />
+        </aside>
+      )}
 
-
-
-) }
-
-
-     
       <button
         onClick={async () => {
           // try {

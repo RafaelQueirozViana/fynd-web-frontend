@@ -5,10 +5,9 @@ export default function ItemsListContainer({
   selectedFilter,
   itemsList,
   orderBy,
-  onItemClick,
-  children
+  onCardClick,
+  renderExtraContent,
 }) {
-
   const displayedItems =
     selectedFilter == "todas"
       ? itemsList
@@ -20,9 +19,8 @@ export default function ItemsListContainer({
         <ItemCard
           key={object.id}
           item={object}
-          onItemClick={onItemClick}
-          extraContent={children}
-         
+          onCardClick={onCardClick}
+          renderExtraContent={renderExtraContent}
         />
       ))}
     </div>
