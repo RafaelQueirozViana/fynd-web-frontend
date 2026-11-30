@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useForm(currentCategory) {
+export default function useForm(currentCategory, item) {
   const currentData = new Date();
   const defaultData = {
     nome: "",
@@ -21,6 +21,13 @@ export default function useForm(currentCategory) {
       categoria: currentCategory,
     }));
   }, [currentCategory]);
+
+  useEffect(() => {
+    setFormData({
+      ...item,
+      categoria: currentCategory,
+    });
+  }, [item]);
 
   const handleFormData = ({ target }) => {
     const { name, value } = target;

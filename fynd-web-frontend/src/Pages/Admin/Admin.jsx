@@ -14,6 +14,17 @@ export default function Admin() {
   const { objectsList, objectsError, isObjectsLoading } = useObjects();
   const [status, setStatus] = useState("aguardando dono");
   const { isPopupOpen, togglePopupOpen } = usePopup();
+  const [itemToEdit, setItemToEdit] = useState(null);
+
+  const openEditModal = (item) => {
+    togglePopupOpen();
+    setItemToEdit(item);
+  };
+
+  const closeEditModal = () => {
+    setItemToEdit(null);
+    togglePopupOpen();
+  };
 
   return (
     <>
@@ -47,7 +58,10 @@ export default function Admin() {
                 onClick={() => console.log(item.id)}
                 subclass="delete-btn"
               />
-              <Button text="Alterar status" />
+              <Button
+                onClick={() => openEditModal(item)}
+                text="Alterar status"
+              />
             </div>
           )}
         ></ItemsListContainer>
@@ -57,7 +71,8 @@ export default function Admin() {
         <aside className="objects-update-popup">
           <RegisterItemPopup
             isPopupOpen={isPopupOpen}
-            togglePopup={togglePopupOpen}
+            togglePopup={closeEditModal}
+            item={itemToEdit}
           />
         </aside>
       )}
