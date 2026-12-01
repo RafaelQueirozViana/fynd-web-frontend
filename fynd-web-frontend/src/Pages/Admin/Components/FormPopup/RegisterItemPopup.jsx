@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import FormInputBox from "../../../../Components/Form/FormInputBox";
 import FilterContainer from "../../../../Components/Filters/FilterContainer";
 import useCategories from "../../../../hooks/useCategories";
@@ -16,15 +16,16 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
     setCurrentCategory,
     categoryError,
     isCategoriesLoading,
-  } = useCategories("eletrônicos");
+  } = useCategories({id: 1, nome: "acessórios"});
+  
 
-  const [formItemData, handleFormData, setFormData] = useForm(
+  const [formItemData, handleFormData] = useForm(
     currentCategory,
     item,
   );
   const [categoryOpened, setCategoryOpened] = useState(false);
 
-  console.log(formItemData);
+  console.log(formItemData)
 
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopup}>
@@ -42,7 +43,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="Ex.: Fones de ouvido sem fio pretos"
             onChange={handleFormData}
             name="nome"
-            value={item?.nome}
+            value={formItemData?.nome}
           />
 
           <div className="categories-register">
@@ -78,6 +79,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="dd/mm/aaaa"
             onChange={handleFormData}
             name="dataEncontrado"
+            value={formItemData?.dataEncontrado}
           />
 
           <FormInputBox
@@ -96,6 +98,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="Ex.: Cantina, bloco B…"
             onChange={handleFormData}
             name="encontradoEm"
+            value={formItemData?.encontradoEm}
           />
 
           <FormInputBox
@@ -105,6 +108,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="Cor, marca, detalhes que ajudem o dono a reconhecer…"
             onChange={handleFormData}
             name="descricao"
+            value={formItemData?.descricao}
           />
 
           <div className="bottom-popup">

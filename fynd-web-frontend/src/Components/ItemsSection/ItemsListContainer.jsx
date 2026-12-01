@@ -10,20 +10,19 @@ export default function ItemsListContainer({
   renderExtraContent,
 }) {
 
-  console.log(selectedFilter)
-
   const categoryFiltered =
     selectedFilter.nome == "todas"
       ? itemsList
       : itemsList.filter((item) => item[orderBy] == selectedFilter.nome);
 
 
+
   const displayedItems =
     nameFilter == ""
       ? categoryFiltered
-      : categoryFiltered.filter((item) => item.nome.startsWith(nameFilter));
+      : categoryFiltered.filter((item) => item.nome.toLowerCase().startsWith(nameFilter));
 
-   
+    
 
   return (
     <div className="items-container">

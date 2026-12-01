@@ -27,6 +27,8 @@ export default function Home() {
   const { objectsList, objectsError, isObjectsLoading } = useObjects();
   const [nameToFilter, setNameToFilter] = useState("");
 
+
+ 
   // Item viewer Popup State and selected object state
   const { isPopupOpen, togglePopupOpen } = usePopup();
   const [selectedObject, setSelectedObject] = useState(null);

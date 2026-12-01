@@ -8,7 +8,7 @@ import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 import SearchInput from "../../Components/InputsField/SearchInput";
 
-const statusList = ["AGUARDANDO_DONO", "DEVOLVIDO"];
+const statusList = [{id: 1,nome:"AGUARDANDO_DONO"}, {id:2,nome:"DEVOLVIDO"}];
 
 export default function Admin() {
   const { objectsList, objectsError, isObjectsLoading } = useObjects();
@@ -21,8 +21,6 @@ export default function Admin() {
     togglePopupOpen();
     setItemToEdit(item);
   };
-
-
 
   const closeEditModal = () => {
     setItemToEdit(null);
