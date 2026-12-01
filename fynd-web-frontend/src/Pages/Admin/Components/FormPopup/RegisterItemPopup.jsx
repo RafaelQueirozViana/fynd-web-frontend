@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FormInputBox from "../../../../Components/Form/FormInputBox";
 import FilterContainer from "../../../../Components/Filters/FilterContainer";
 import useCategories from "../../../../hooks/useCategories";
@@ -17,7 +17,10 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
     isCategoriesLoading,
   } = useCategories("eletrônicos");
 
-  const [formItemData, handleFormData] = useForm(currentCategory);
+  const [formItemData, handleFormData, setFormData] = useForm(
+    currentCategory,
+    item,
+  );
   const [categoryOpened, setCategoryOpened] = useState(false);
 
   console.log(formItemData);

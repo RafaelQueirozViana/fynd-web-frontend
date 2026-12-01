@@ -22,12 +22,13 @@ export default function useForm(currentCategory, item) {
     }));
   }, [currentCategory]);
 
-  useEffect(() => {
-    setFormData({
-      ...item,
-      categoria: currentCategory,
-    });
-  }, [item]);
+  {
+    item
+      ? useEffect(() => {
+          setFormData(item);
+        }, [item])
+      : "";
+  }
 
   const handleFormData = ({ target }) => {
     const { name, value } = target;
@@ -37,5 +38,5 @@ export default function useForm(currentCategory, item) {
     }));
   };
 
-  return [formData, handleFormData];
+  return [formData, handleFormData, setFormData];
 }

@@ -6,9 +6,12 @@ export default function PopupContainer({ isPopupOpen, togglePopup, children }) {
     <>
       <div className="popup-overlay "></div>
       <div className={"popup-container" + (isPopupOpen ? " active" : "")}>
-         <button className="close-popup-btn" onClick={togglePopup}>X</button>
+        <button className="close-popup-btn" onClick={togglePopup}>
+          X
+        </button>
         {children}
-      </div>z
+      </div>
+      z
     </>
   );
 }
