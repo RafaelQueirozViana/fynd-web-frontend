@@ -8,6 +8,7 @@ import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import useForm from "../../../../hooks/useForm";
 import InputField from "../../../../Components/InputsField/InputField";
 
+
 export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
   const {
     categoriesList,
@@ -53,20 +54,20 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
                 filtersList={categoriesList}
                 setFilter={setCurrentCategory}
               />
-              <button
-                className="create-category-btn"
-                onClick={() => setCategoryOpened(!categoryOpened)}
-              >
-                {categoryOpened ? "Cancelar" : "+ Nova categoria"}
-              </button>
 
-              <div
-                className={
-                  "opened-inputbox" + (categoryOpened ? " visible" : "")
-                }
-              >
+              <div className="create-category-container">
+                <button className="create-category-btn" onClick={() => setCategoryOpened(!categoryOpened)}>
+                  {categoryOpened ? "Cancelar seleção" : "+ Nova categoria"}
+                </button>
+             
+             <div className={"opened-inputbox" + (categoryOpened ? " visible" : "") }>
                 <InputField placeholder="Digite a nova categoria" />
+                <Button text="Adicionar"/>
               </div>
+             
+              </div>
+
+              
             </div>
           </div>
 

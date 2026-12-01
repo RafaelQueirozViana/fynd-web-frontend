@@ -10,6 +10,7 @@ const categoriesTest = [
   "eletrônicos",
   "bolsas e Sacolas",
   "material escolar",
+  "material escolar",
 ];
 
 export default async function getCategories() {
