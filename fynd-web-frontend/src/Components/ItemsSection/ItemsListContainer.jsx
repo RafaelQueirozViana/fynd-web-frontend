@@ -6,12 +6,18 @@ export default function ItemsListContainer({
   itemsList,
   orderBy,
   onCardClick,
+  nameFilter,
   renderExtraContent,
 }) {
-  const displayedItems =
+  const categoryFiltered =
     selectedFilter == "todas"
       ? itemsList
       : itemsList.filter((item) => item[orderBy] == selectedFilter);
+
+  const displayedItems =
+    nameFilter == ""
+      ? categoryFiltered
+      : categoryFiltered.filter((item) => item.nome.startsWith(nameFilter));
 
   return (
     <div className="items-container">

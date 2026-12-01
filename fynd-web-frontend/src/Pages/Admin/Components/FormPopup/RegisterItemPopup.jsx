@@ -6,7 +6,7 @@ import Button from "../../../../Components/Button/Button";
 import "./form-popup.css";
 import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import useForm from "../../../../hooks/useForm";
-import InputField from "../../../../Components/InputField/InputField";
+import InputField from "../../../../Components/InputsField/InputField";
 
 export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
   const {

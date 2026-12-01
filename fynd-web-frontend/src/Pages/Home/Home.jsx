@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import "./home.css";
-import SearchInput from "./Components/SearchInput";
 import FilterContainer from "../../Components/Filters/FilterContainer";
 import ItemsListContainer from "../../Components/ItemsSection/ItemsListContainer";
 import StatisticContainer from "./Components/Statistics/StatisticContainer";
@@ -8,6 +7,7 @@ import useCategories from "../../hooks/useCategories";
 import useObjects from "../../hooks/useObjects";
 import ItemViewerPopup from "./Components/ItemViewer/ItemViewerPopup";
 import usePopup from "../../hooks/usePopup";
+import SearchInput from "../../Components/InputsField/SearchInput";
 
 export default function Home() {
   // Category and objects list states
@@ -20,6 +20,7 @@ export default function Home() {
   } = useCategories("todas");
 
   const { objectsList, objectsError, isObjectsLoading } = useObjects();
+  const [nameToFilter, setNameToFilter] = useState("");
 
   // Item viewer Popup State and selected object state
   const { isPopupOpen, togglePopupOpen } = usePopup();
@@ -58,6 +59,7 @@ export default function Home() {
             id="find-item-input"
             type="text"
             placeholder="Procure itens perdidos pelo nome"
+            setNameFilter={setNameToFilter}
           />
         </div>
       </section>
@@ -80,6 +82,7 @@ export default function Home() {
         <h1 className="section-title">Encontrados recentemente</h1>
         <ItemsListContainer
           selectedFilter={currentCategory}
+          nameFilter={nameToFilter}
           itemsList={objectsList}
           orderBy="categoria"
           onCardClick={toggleItemViewer}

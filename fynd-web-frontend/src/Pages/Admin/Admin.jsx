@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import SearchInput from "../../Components/InputField/InputField";
 import FilterContainer from "../../Components/Filters/FilterContainer";
 import Button from "../../Components/Button/Button";
 import "./admin.css";
@@ -7,6 +6,7 @@ import ItemsListContainer from "../../Components/ItemsSection/ItemsListContainer
 import RegisterItemPopup from "./Components/FormPopup/RegisterItemPopup";
 import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
+import SearchInput from "../../Components/InputsField/SearchInput";
 
 const statusList = ["aguardando dono", "devolvido"];
 
@@ -15,6 +15,7 @@ export default function Admin() {
   const [status, setStatus] = useState("aguardando dono");
   const { isPopupOpen, togglePopupOpen } = usePopup();
   const [itemToEdit, setItemToEdit] = useState(null);
+  const [nameToFilter, setNameToFilter] = useState("");
 
   const openEditModal = (item) => {
     togglePopupOpen();
@@ -34,7 +35,10 @@ export default function Admin() {
           <p>6 no total · 5 aguardando dono · 1 devolvido</p>
 
           <nav className="objects-nav">
-            <SearchInput placeholder="Buscar objeto por nome ou local" />
+            <SearchInput
+              setNameFilter={setNameToFilter}
+              placeholder="Buscar objeto por nome ou local"
+            />
             <FilterContainer
               filtersList={statusList}
               currentFilter={status}
@@ -51,6 +55,7 @@ export default function Admin() {
           selectedFilter={status}
           orderBy="status"
           itemsList={objectsList}
+          nameFilter={nameToFilter}
           renderExtraContent={(item) => (
             <div className="buttons-container">
               <Button

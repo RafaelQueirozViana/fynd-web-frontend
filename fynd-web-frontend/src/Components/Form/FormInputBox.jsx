@@ -1,16 +1,12 @@
 import React from "react";
-import SearchInput from "../InputField/InputField";
+import SearchInput from "../InputsField/InputField";
 import "./form-input-box.css";
 
-export default function FormInputBox({
-  inputId,
-  labelText,
-  ...props
-}) {
+export default function FormInputBox({ inputId, labelText, ...props }) {
   return (
     <div className="form-inputbox">
       <label htmlFor={inputId}>{labelText}</label>
-      <SearchInput id={inputId} {...props}/>
+      <SearchInput id={inputId} {...props} />
     </div>
   );
 }
