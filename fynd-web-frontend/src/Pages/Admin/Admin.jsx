@@ -8,7 +8,8 @@ import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 import SearchInput from "../../Components/InputsField/SearchInput";
 
-const statusList = [{id: 1,nome:"AGUARDANDO_DONO"}, {id:2,nome:"DEVOLVIDO"}];
+const statusList = [{id: 1,nome:"AGUARDANDO_DONO"}, {id
+  :2,nome:"DEVOLVIDO"}];
 
 export default function Admin() {
   const { objectsList, objectsError, isObjectsLoading } = useObjects();

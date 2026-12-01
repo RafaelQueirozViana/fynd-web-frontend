@@ -45,6 +45,18 @@ const testeObjects = [
   },
 ];
 
+
+const postTesteAgr = {
+  nome: "Garrafa térmica preta",
+  descricao: "Garrafa de metal preta com adesivo de banda na lateral.",
+  quantidade: 1,
+  imagemUrl: "/imagens/fynd-logo.png",
+  encontradoEm: "Biblioteca central - 2º andar",
+  dataEncontrado: "2026-11-28",
+  categoria: "outros",
+  status: "AGUARDANDO_DONO",
+}
+
 export default async function getProductsApi() {
   try {
    const response = await axios.get("/produtos");
@@ -58,8 +70,10 @@ export default async function getProductsApi() {
 
 export async function postObjectApi(itemToRegister) {
   try {
+    
+
+
     const response = await axios.post("/produtos", itemToRegister);
-    console.log(response);
     return response.data;
   } catch (error) {
     console.log("HTTP POST ERROR: " + error);

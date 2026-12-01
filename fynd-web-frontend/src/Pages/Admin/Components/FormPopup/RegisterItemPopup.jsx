@@ -19,13 +19,13 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
   } = useCategories({id: 1, nome: "acessórios"});
   
 
-  const [formItemData, handleFormData] = useForm(
+  const {formData, handleFormData, postFormObject} = useForm(
     currentCategory,
     item,
   );
+
   const [categoryOpened, setCategoryOpened] = useState(false);
 
-  console.log(formItemData)
 
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopup}>
@@ -43,7 +43,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="Ex.: Fones de ouvido sem fio pretos"
             onChange={handleFormData}
             name="nome"
-            value={formItemData?.nome}
+            value={formData?.nome}
           />
 
           <div className="categories-register">
@@ -79,7 +79,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="dd/mm/aaaa"
             onChange={handleFormData}
             name="dataEncontrado"
-            value={formItemData?.dataEncontrado}
+            value={formData?.dataEncontrado}
           />
 
           <FormInputBox
@@ -98,7 +98,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="Ex.: Cantina, bloco B…"
             onChange={handleFormData}
             name="encontradoEm"
-            value={formItemData?.encontradoEm}
+            value={formData?.encontradoEm}
           />
 
           <FormInputBox
@@ -108,12 +108,12 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
             placeholder="Cor, marca, detalhes que ajudem o dono a reconhecer…"
             onChange={handleFormData}
             name="descricao"
-            value={formItemData?.descricao}
+            value={formData?.descricao}
           />
 
           <div className="bottom-popup">
             <Button text="Cancelar" subclass="black" onClick={togglePopup} />
-            <Button text="Salvar" />
+            <Button text="Salvar" onClick={() => postFormObject()}/>
           </div>
         </div>
       </form>
