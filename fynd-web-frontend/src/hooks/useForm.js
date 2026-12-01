@@ -42,6 +42,7 @@ export default function useForm(currentCategory, item) {
       console.log(error)
     }
   }
+  
 
 
   const handleFormData = ({ target }) => { // used for inputs

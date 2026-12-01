@@ -83,7 +83,7 @@ export async function postObjectApi(itemToRegister) {
 
 export async function deleteObjectApi(id) {
   try {
-    const response = await axios.delete("/products/" + id);
+    const response = await axios.delete("/produtos/" + id);
     return response.data;
   } catch (error) {
     console.log(error);

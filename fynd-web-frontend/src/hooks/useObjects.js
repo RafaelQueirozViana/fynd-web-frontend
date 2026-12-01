@@ -22,6 +22,7 @@ export default function useObjects() {
     try {
       setIsObjectLoading(true);
       const response = await deleteObjectApi(id);
+      console.log(response)
     } catch (error) {
       setObjectsError(error);
     } finally {
