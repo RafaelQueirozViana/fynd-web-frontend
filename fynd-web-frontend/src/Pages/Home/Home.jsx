@@ -11,14 +11,19 @@ import SearchInput from "../../Components/InputsField/SearchInput";
 
 export default function Home() {
   // Category and objects list states
+  const defaultFilterOption = {nome: "todas", id: 0}
   const {
     categoriesList,
     currentCategory,
     setCurrentCategory,
     categoryError,
     isCategoriesLoading,
-  } = useCategories("todas");
+  } = useCategories(defaultFilterOption);
 
+
+
+
+  
   const { objectsList, objectsError, isObjectsLoading } = useObjects();
   const [nameToFilter, setNameToFilter] = useState("");
 
@@ -66,7 +71,7 @@ export default function Home() {
 
       <section className="categories-section">
         <FilterContainer
-          filtersList={["todas", ...categoriesList]}
+          filtersList={[defaultFilterOption, ...categoriesList]}
           currentFilter={currentCategory}
           setFilter={setCurrentCategory}
         />

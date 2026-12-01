@@ -9,8 +9,8 @@ export default function FilterContainer({
 }) {
   function changeFilter(filter) {
     setFilter(filter);
-    
   }
+
 
 
 
@@ -19,9 +19,9 @@ export default function FilterContainer({
       {filtersList.map((filter) => {
         return (
           <FilterItem
-            key={filter}
+            key={filter.id}
             category={filter}
-            isSelected={filter == currentFilter}
+            isSelected={filter.nome == currentFilter.nome}
             onSelect={changeFilter}
           />
         );

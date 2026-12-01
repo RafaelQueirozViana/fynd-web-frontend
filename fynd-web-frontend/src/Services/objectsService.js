@@ -1,6 +1,6 @@
 import axios from "axios";
 
-axios.defaults.baseURL = "https://nswmd7fm-8080.brs.devtunnels.ms/api";
+axios.defaults.baseURL = "https://slmxbp9p-8080.brs.devtunnels.ms/api/";
 
 const testeObjects = [
   {
@@ -47,8 +47,9 @@ const testeObjects = [
 
 export default async function getProductsApi() {
   try {
-    // const response = await axios.get("/produtos");
-    return testeObjects;
+   const response = await axios.get("/produtos");
+  
+    return response.data;
   } catch (error) {
     console.log("API indisponível. Utilizando dados locais:", error);
     return testeObjects;

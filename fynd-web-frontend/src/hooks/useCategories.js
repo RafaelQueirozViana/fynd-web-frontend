@@ -10,8 +10,8 @@ export default function useCategories(defaultFilter) {
   async function getRequireCategories() {
     try {
       const response = await getCategories();
-
       setCategoriesList(response);
+  
     } catch (error) {
       setCategoriesError(error);
     } finally {

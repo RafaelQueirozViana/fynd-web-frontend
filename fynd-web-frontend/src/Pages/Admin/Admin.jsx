@@ -8,11 +8,11 @@ import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 import SearchInput from "../../Components/InputsField/SearchInput";
 
-const statusList = ["aguardando dono", "devolvido"];
+const statusList = ["AGUARDANDO_DONO", "DEVOLVIDO"];
 
 export default function Admin() {
   const { objectsList, objectsError, isObjectsLoading } = useObjects();
-  const [status, setStatus] = useState("aguardando dono");
+  const [status, setStatus] = useState(statusList[0]);
   const { isPopupOpen, togglePopupOpen } = usePopup();
   const [itemToEdit, setItemToEdit] = useState(null);
   const [nameToFilter, setNameToFilter] = useState("");
@@ -21,6 +21,8 @@ export default function Admin() {
     togglePopupOpen();
     setItemToEdit(item);
   };
+
+
 
   const closeEditModal = () => {
     setItemToEdit(null);

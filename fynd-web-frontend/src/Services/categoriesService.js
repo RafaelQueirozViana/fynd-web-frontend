@@ -1,6 +1,6 @@
 import axios from "axios";
 
-//axios.defaults.baseURL = "https://nswmd7fm-8080.brs.devtunnels.ms/api";
+axios.defaults.baseURL = "https://slmxbp9p-8080.brs.devtunnels.ms/api/";
 
 axios.defaults.baseURL = "";
 
@@ -15,7 +15,9 @@ const categoriesTest = [
 
 export default async function getCategories() {
   try {
-    return categoriesTest;
+    const response = await axios.get("/categorias");
+
+    return response.data;
   } catch (error) {
     console.log(error + " Api error! using  the test categories");
     return categoriesTest;
