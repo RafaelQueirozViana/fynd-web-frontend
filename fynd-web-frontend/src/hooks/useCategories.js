@@ -3,44 +3,40 @@ import getCategories, { postCategory } from "../Services/categoriesService";
 
 export default function useCategories(defaultFilter) {
   const [categoriesList, setCategoriesList] = useState([]);
-  const [currentCategory, setCurrentCategory] = useState(defaultFilter); // like "all" or "returned"
+  const [currentCategory, setCurrentCategory] = useState(defaultFilter);
   const [categoryError, setCategoriesError] = useState(null);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(false);
-  const [newCategoryValue, setNewCategoryValue] = useState(undefined);
+  const [newCategoryValue, setNewCategoryValue] = useState("");
 
   async function getRequireCategories() {
+    setIsCategoriesLoading(true);
     try {
       const response = await getCategories();
       setCategoriesList(response);
-  
     } catch (error) {
       setCategoriesError(error);
     } finally {
-      setIsCategoriesLoading(true);
+      setIsCategoriesLoading(false);
     }
   }
-  console.log(newCategoryValue)
 
+  async function postNewCategory() {
+    const nome = newCategoryValue.trim();
+    if (!nome) return;
 
-async function postNewCategory() {
-  console.log("execulted", newCategoryValue);
-  
-  if (!newCategoryValue) {
-    return "";
+    try {
+      const created = await postCategory(nome);
+      console.log(created);
+
+      setNewCategoryValue("");
+      await getRequireCategories(); // recarrega a lista para a nova categoria aparecer
+
+      if (created) setCurrentCategory(created); // seleciona a categoria recém-criada
+    } catch (error) {
+      console.log(error);
+      setCategoriesError(error);
+    }
   }
-
-  try {
-
-    const response = await postCategory(newCategoryValue);
-    console.log(response);
-  } catch (error) {
-    console.log(error);
-    setCategoriesError(error);
-  } finally {
-    setIsCategoriesLoading(false); 
-  }
-}
-
 
   useEffect(() => {
     getRequireCategories();
@@ -50,6 +46,7 @@ async function postNewCategory() {
     categoriesList,
     currentCategory,
     setCurrentCategory,
+    newCategoryValue,
     setNewCategoryValue,
     postNewCategory,
     categoryError,

@@ -8,26 +8,24 @@ import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import useForm from "../../../../hooks/useForm";
 import InputField from "../../../../Components/InputsField/InputField";
 
-
 export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
   const {
     categoriesList,
     currentCategory,
     setCurrentCategory,
+    newCategoryValue,
     setNewCategoryValue,
     postNewCategory,
     categoryError,
     isCategoriesLoading,
-  } = useCategories({id: 1, nome: "acessórios"});
-  
+  } = useCategories({ id: 1, nome: "acessórios" });
 
-  const {formData, handleFormData, postFormObject} = useForm(
+  const { formData, handleFormData, postFormObject } = useForm(
     currentCategory,
     item,
   );
 
   const [categoryOpened, setCategoryOpened] = useState(false);
-
 
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopup}>
@@ -59,18 +57,27 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
               />
 
               <div className="create-category-container">
-                <button className="create-category-btn" onClick={() => setCategoryOpened(!categoryOpened)}>
+                <button
+                  type="button"
+                  className="create-category-btn"
+                  onClick={() => setCategoryOpened(!categoryOpened)}
+                >
                   {categoryOpened ? "Cancelar seleção" : "+ Nova categoria"}
                 </button>
-             
-             <div className={"opened-inputbox" + (categoryOpened ? " visible" : "") }>
-                <InputField placeholder="Digite a nova categoria" onChange={(event) => setNewCategoryValue(event.target.value)} />
-                <Button text="Adicionar" onClick={() => postNewCategory()}/>
-              </div>
-             
-              </div>
 
-              
+                <div
+                  className={
+                    "opened-inputbox" + (categoryOpened ? " visible" : "")
+                  }
+                >
+                  <InputField
+                    placeholder="Digite a nova categoria"
+                    value={newCategoryValue}
+                    onChange={(event) => setNewCategoryValue(event.target.value)}
+                  />
+                  <Button type="button" text="Adicionar" onClick={() => postNewCategory()} />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -114,8 +121,13 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
           />
 
           <div className="bottom-popup">
-            <Button text="Cancelar" subclass="black" onClick={togglePopup} />
-            <Button text="Salvar" onClick={() => postFormObject()}/>
+            <Button
+              type="button"
+              text="Cancelar"
+              subclass="black"
+              onClick={togglePopup}
+            />
+            <Button type="button" text="Salvar" onClick={() => postFormObject()} />
           </div>
         </div>
       </form>
