@@ -1,0 +1,32 @@
+.admin-login-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px 0;
+  
+
+}
+
+.form-container {
+    display: grid;
+    gap: 20px;
+    padding: 30px;
+    width: 600px;
+}
+
+.form-container  button {
+    height: 45px;
+}
+
+.subtitle-area {
+    color: #7829f0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.error-message {
+    color: rgb(241, 38, 38);
+}

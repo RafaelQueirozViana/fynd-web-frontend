@@ -36,8 +36,12 @@ export default function Admin() {
     togglePopupOpen();
   };
 
+  
+
   return (
     <>
+    
+
       <section className="admin-top">
         <div className="text-box">
           <h1>Objetos cadastrados</h1>
@@ -56,7 +60,9 @@ export default function Admin() {
           </nav>
         </div>
 
-        <Button onClick={togglePopupOpen} text="Cadastrar Objeto" />
+        <div className="admin-actions">
+          <Button onClick={togglePopupOpen} text="Cadastrar Objeto" />
+        </div>
       </section>
 
       <section className="objects-display">
