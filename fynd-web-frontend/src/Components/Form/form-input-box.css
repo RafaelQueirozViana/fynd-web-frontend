@@ -10,3 +10,13 @@
     gap: 10px;
     color: #fff;
 }
+
+
+.form-inputbox {
+    min-width: 0;
+}
+
+.form-inputbox input {
+    min-width: 0;
+    width: 100%;
+}

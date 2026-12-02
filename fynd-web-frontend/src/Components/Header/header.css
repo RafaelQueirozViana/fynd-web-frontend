@@ -12,3 +12,13 @@ header {
 header .header-container img {
     height: 45px;
 }
+
+@media (max-width: 768px) {
+    header .header-container {
+        padding: 12px 15px;
+    }
+
+    header .header-container img {
+        height: 36px;
+    }
+}

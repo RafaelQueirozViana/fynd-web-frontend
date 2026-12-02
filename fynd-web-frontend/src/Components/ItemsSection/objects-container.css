@@ -38,3 +38,24 @@
     color: var(--main-purple);
     font-size: 18px;
 }
+
+
+@media (max-width: 768px) {
+    .items-container {
+        gap: 16px;
+    }
+
+    .items-container .object-card {
+        height: auto;
+        grid-template-rows: 200px auto;
+        padding: 12px 0;
+    }
+
+    .items-container .object-info {
+        padding: 16px;
+    }
+
+    .items-container .object-info .object-category {
+        font-size: 16px;
+    }
+}

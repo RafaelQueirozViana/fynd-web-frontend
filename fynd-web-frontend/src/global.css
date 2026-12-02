@@ -56,5 +56,19 @@ button {
 .webpage-container {
     max-width: var(--page-width);
     margin: 0 auto;
+    padding: 0 15px;
 }
 
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-top-spacing: 2rem;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}

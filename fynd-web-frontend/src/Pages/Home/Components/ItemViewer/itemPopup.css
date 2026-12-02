@@ -1,6 +1,7 @@
 .focus-object-popup .popup-container {
-    grid-template-columns: 1f 1.5fr;
-    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    width: 900px;
+    max-width: calc(100vw - 30px);
 }
 
 .focus-object-popup .popup-container .object-info-box {
@@ -79,4 +80,42 @@ border-radius: 15px;
   height: max-content;
   padding-top: 12px;    
   padding-bottom: 100px;
+}
+
+
+@media (max-width: 768px) {
+    .focus-object-popup .popup-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .focus-object-popup .popup-container .object-info-box {
+        padding: 0;
+    }
+
+    .focus-object-popup .popup-container .object-info-box img {
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .focus-object-popup .popup-container .object-name {
+        font-size: 1.5rem;
+    }
+
+    .focus-object-popup .popup-container .owner-form {
+        gap: 16px;
+    }
+
+    .focus-object-popup .popup-container :nth-last-child(1 of .form-inputbox) input {
+        padding-bottom: 60px;
+    }
+
+    .focus-object-popup .popup-container .buttons-container {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .focus-object-popup .popup-container .buttons-container .primary-button {
+        width: 100%;
+        padding: 14px 20px;
+    }
 }

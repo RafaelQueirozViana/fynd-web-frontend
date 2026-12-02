@@ -138,3 +138,50 @@ grid-column: 2/3;
     border-radius: 10px;
 }
 
+
+.objects-update-popup .popup-container .create-object-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.objects-update-popup .popup-container form,
+.objects-update-popup .popup-container .create-object-container,
+.objects-update-popup .popup-container .categories-register,
+.objects-update-popup .popup-container .categories-display {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .objects-update-popup .popup-container .create-object-container {
+        padding: 24px 20px 10px;
+    }
+
+    .objects-update-popup .popup-container .create-object-container h1 {
+        font-size: 1.4rem;
+        padding-right: 30px; /* espaço para o botão X */
+    }
+
+    /* Data e Imagem empilhadas (ocupam as duas colunas) */
+    .objects-update-popup .popup-container .form-inputbox:nth-of-type(4),
+    .objects-update-popup .popup-container .form-inputbox:nth-of-type(5) {
+        grid-column: 1 / 3;
+    }
+
+    .objects-update-popup .create-object-container .opened-inputbox {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .objects-update-popup .create-object-container .opened-inputbox button {
+        height: auto;
+        padding: 12px 25px;
+    }
+
+    .objects-update-popup .popup-container .bottom-popup {
+        flex-direction: column-reverse;
+    }
+
+    .objects-update-popup .popup-container .bottom-popup button {
+        width: 100%;
+    }
+}

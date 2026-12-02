@@ -1,6 +1,6 @@
 import axios from "axios";
 
-axios.defaults.baseURL = "https://slmxbp9p-8080.brs.devtunnels.ms/api/";
+axios.defaults.baseURL = "https://fynd-back-end.onrender.com/api/";
 
 const testeObjects = [
   {

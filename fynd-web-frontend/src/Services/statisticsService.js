@@ -1,7 +1,6 @@
 import axios from "axios";
 
-// const url = "https://nswmd7fm-8080.brs.devtunnels.ms/api";
-axios.defaults.url = "https://nswmd7fm-8080.brs.devtunnels.ms/api";
+axios.defaults.url = "https://fynd-back-end.onrender.com/api/";
 
 const statisticsTest = {
   perdidos: 2,
