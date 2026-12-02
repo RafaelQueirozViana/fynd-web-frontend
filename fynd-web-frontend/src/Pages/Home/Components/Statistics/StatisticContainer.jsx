@@ -9,9 +9,9 @@ export default function StatisticContainer() {
 
   return (
     <div className='statistic-container'>
-        <StatCard text="Objetos perdidos" value={statisticsData.perdidos}/>
-        <StatCard text="Devolvidos aos donos" value={statisticsData.devolvidos}/>
-        <StatCard text="Tempo médio" value={statisticsData.tempo}/>
+        <StatCard text="Objetos perdidos" value={statisticsData.aguardandoDono} labelText="Objetos perdidos"/>
+        <StatCard text="Devolvidos aos donos" value={statisticsData.devolvidos} labelText="Objetos devolvidos no total"/>
+        <StatCard text="Tempo médio" value={statisticsData.tempoMedioDias} labelText="Tempo médio de devolução"/>
     </div>
   )
 }

@@ -15,7 +15,11 @@ export default function useStatistics() {
 
   useEffect(() => {
     getRequireStatistics();
-  });
+  }, []);
+
+  console.log(statisticsData)
+
+
 
   return [statisticsData];
 }

@@ -43,7 +43,7 @@ export default function Admin() {
 
   const handleDelete = (item) => {
     const confirmed = window.confirm(
-      `Tem certeza que deseja deletar o objeto "${item.nome}"?`
+      `Tem certeza que deseja deletar o objeto "${item.nome}"?`,
     );
 
     if (confirmed) {
@@ -71,10 +71,7 @@ export default function Admin() {
           </nav>
         </div>
 
-        <div className="admin-actions">
-          <Button onClick={togglePopupOpen} text="Cadastrar Objeto" />
-          <Button onClick={handleLogout} text="Sair" subclass="delete-btn" />
-        </div>
+        <Button onClick={togglePopupOpen} text="Cadastrar Objeto" />
       </section>
 
       <section className="objects-display">
@@ -85,15 +82,18 @@ export default function Admin() {
           nameFilter={nameToFilter}
           renderExtraContent={(item) => (
             <div className="buttons-container">
-              <Button
-                text="Deletar"
-                onClick={() => handleDelete(item)}
-                subclass="delete-btn"
-              />
-              <Button
-                onClick={() => openEditModal(item)}
-                text="Alterar status"
-              />
+              <button className="edit-button">editar</button>
+              <div className="buttons-flex">
+                <Button
+                  text="Deletar"
+                  onClick={() => handleDelete(item)}
+                  subclass="delete-btn"
+                />
+                <Button
+                  onClick={() => openEditModal(item)}
+                  text="Alterar status"
+                />
+              </div>
             </div>
           )}
         ></ItemsListContainer>

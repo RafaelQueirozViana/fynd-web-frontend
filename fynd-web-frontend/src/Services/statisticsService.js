@@ -10,9 +10,9 @@ const statisticsTest = {
 
 export default async function getStatistics() {
   try {
-    //  const response = await axios.get("/statisticas");
-    // return response.data;
-    return statisticsTest;
+    const response = await axios.get("/stats");
+     return response.data;
+   
   } catch (error) {
     console.log("HTTP Error: " + error);
   }

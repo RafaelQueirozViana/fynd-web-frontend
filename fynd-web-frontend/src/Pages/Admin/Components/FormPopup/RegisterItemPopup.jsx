@@ -25,14 +25,11 @@ export default function RegisterItemPopup({
     isCategoriesLoading,
   } = useCategories({ id: 1, nome: "acessórios" });
 
-  const { formData, handleFormData, postFormObject, updateFormObject } = useForm(
-    currentCategory,
-    item,
-    () => {
+  const { formData, handleFormData, postFormObject, updateFormObject } =
+    useForm(currentCategory, item, () => {
       onSaved?.();
       togglePopup();
-    },
-  );
+    });
 
   const [categoryOpened, setCategoryOpened] = useState(false);
   const [formError, setFormError] = useState("");
@@ -84,7 +81,9 @@ export default function RegisterItemPopup({
     }
 
     if (!formData?.descricao?.trim()) {
-      setFormError("Adicione uma descrição para ajudar a identificar o objeto.");
+      setFormError(
+        "Adicione uma descrição para ajudar a identificar o objeto.",
+      );
       return;
     }
 
@@ -121,6 +120,40 @@ export default function RegisterItemPopup({
             value={formData?.nome || ""}
           />
 
+          <div className="create-category-container">
+            <button
+              type="button"
+              className="create-category-btn"
+              onClick={() => {
+                setCategoryOpened(!categoryOpened);
+                setNewCategoryError("");
+              }}
+            >
+              {categoryOpened ? "Cancelar seleção" : "+ Nova categoria"}
+            </button>
+
+            <div
+              className={"opened-inputbox" + (categoryOpened ? " visible" : "")}
+            >
+              <InputField
+                placeholder="Digite a nova categoria"
+                value={newCategoryValue}
+                onChange={(event) => {
+                  setNewCategoryValue(event.target.value);
+                  if (newCategoryError) setNewCategoryError("");
+                }}
+              />
+              <Button
+                type="button"
+                text="Adicionar"
+                onClick={handleAddCategory}
+              />
+            </div>
+            {newCategoryError && (
+              <p className="error-message">{newCategoryError}</p>
+            )}
+          </div>
+
           <div className="categories-register">
             <label>Categoria</label>
 
@@ -130,36 +163,6 @@ export default function RegisterItemPopup({
                 filtersList={categoriesList}
                 setFilter={setCurrentCategory}
               />
-
-              <div className="create-category-container">
-                <button
-                  type="button"
-                  className="create-category-btn"
-                  onClick={() => {
-                    setCategoryOpened(!categoryOpened);
-                    setNewCategoryError("");
-                  }}
-                >
-                  {categoryOpened ? "Cancelar seleção" : "+ Nova categoria"}
-                </button>
-
-                <div
-                  className={
-                    "opened-inputbox" + (categoryOpened ? " visible" : "")
-                  }
-                >
-                  <InputField
-                    placeholder="Digite a nova categoria"
-                    value={newCategoryValue}
-                    onChange={(event) => {
-                      setNewCategoryValue(event.target.value);
-                      if (newCategoryError) setNewCategoryError("");
-                    }}
-                  />
-                  <Button type="button" text="Adicionar" onClick={handleAddCategory} />
-                </div>
-                {newCategoryError && <p className="error-message">{newCategoryError}</p>}
-              </div>
             </div>
           </div>
 
@@ -173,15 +176,31 @@ export default function RegisterItemPopup({
             value={formData?.dataEncontrado || ""}
           />
 
-          <FormInputBox
-            labelText="Importar imagem"
-            inputId="import-image-input"
-            type="text"
-            placeholder="Clique para importar imagem"
-            onChange={handleInputChange}
-            name="imagemUrl"
-            value={formData?.imagemUrl || ""}
-          />
+          {item ? (
+            <div className="form-inputbox">
+              <label htmlFor="status-input">Status do objeto</label>
+
+              <select
+                id="status-input"
+                name="status"
+                value={formData?.status || "AGUARDANDO_DONO"}
+                onChange={handleInputChange}
+              >
+                <option value="AGUARDANDO_DONO">Aguardando dono</option>
+                <option value="DEVOLVIDO">Devolvido</option>
+              </select>
+            </div>
+          ) : (
+            <FormInputBox
+              labelText="Importar imagem"
+              inputId="import-image-input"
+              type="text"
+              placeholder="Clique para importar imagem"
+              onChange={handleInputChange}
+              name="imagemUrl"
+              value={formData?.imagemUrl || ""}
+            />
+          )}
 
           <FormInputBox
             inputId="local-input"

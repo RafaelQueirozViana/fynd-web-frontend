@@ -87,14 +87,14 @@ grid-column: 2/3;
 .objects-update-popup .create-category-container {
     display: flex;
     flex-direction: column;
- 
     gap: 20px;
 
 }
 
-.objects-update-popup .popup-container .categories-display .create-category-btn {
+.objects-update-popup .popup-container  .create-category-btn {
+    display: flex;
     background-color: transparent;
-    border: 1px solid var(--main-purple);
+    border: 1px solid #9d00fff9;
     padding: 10px 18px;
     color: var(--main-purple);
     border-radius: 20px;
@@ -102,6 +102,9 @@ grid-column: 2/3;
     width: max-content;
     height: max-content;
     text-transform: capitalize;
+    font-weight: 500;
+    color: #e400d5;
+
 }
 
 
@@ -149,6 +152,29 @@ grid-column: 2/3;
 .objects-update-popup .popup-container .categories-register,
 .objects-update-popup .popup-container .categories-display {
     min-width: 0;
+}
+
+.objects-update-popup .popup-container .form-inputbox select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background-color: var(--background-website);
+    color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.objects-update-popup .popup-container .form-inputbox select:focus {
+    border-color: var(--main-purple);
+}
+
+.objects-update-popup .popup-container .form-inputbox select option {
+    background-color: var(--background-website);
+    color: #fff;
 }
 
 @media (max-width: 768px) {
