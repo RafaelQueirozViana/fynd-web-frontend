@@ -32,16 +32,13 @@ min-width: 400px;
 
 .objects-display .buttons-container {
     display: flex;
-    justify-content: space-between;
+    
     align-items: center;
     gap: 10px;
     padding: 0 20px;
 }
 
-.objects-display .buttons-flex {
-    display: flex;
-    gap: 10px;
-}
+
 
 .objects-display .buttons-container .edit-button {
     background-color: transparent;

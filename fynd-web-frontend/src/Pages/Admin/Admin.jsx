@@ -82,8 +82,8 @@ export default function Admin() {
           nameFilter={nameToFilter}
           renderExtraContent={(item) => (
             <div className="buttons-container">
-              <button className="edit-button">editar</button>
-              <div className="buttons-flex">
+          
+         
                 <Button
                   text="Deletar"
                   onClick={() => handleDelete(item)}
@@ -93,7 +93,7 @@ export default function Admin() {
                   onClick={() => openEditModal(item)}
                   text="Alterar status"
                 />
-              </div>
+              
             </div>
           )}
         ></ItemsListContainer>

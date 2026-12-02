@@ -1,214 +1,220 @@
 .objects-update-popup .popup-container {
-    padding: 0;
-    margin: 0;
-    max-height: 1000px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 660px;
+    max-width: calc(100vw - 32px);
+    padding: 2.25rem 2.25rem 1.75rem;
 }
 
-.objects-update-popup .popup-container .create-object-container{
-    padding: 10px 40px;
-    padding-top: 40px;
-    display: grid;
-    gap: 
-    15px;
+.objects-update-popup .register-item-form,
+.objects-update-popup .create-object-container,
+.objects-update-popup .categories-register,
+.objects-update-popup .categories-display {
+    min-width: 0;
 }
 
-
-.objects-update-popup .popup-container * {
-   grid-column: 1/3;
- 
-}
-
-.objects-update-popup .popup-container .form-inputbox:nth-of-type(4) {
-grid-column: 1/2;
-
-}
-
-.objects-update-popup .popup-container .form-inputbox:nth-of-type(5) {
-grid-column: 2/3;
-}
-
-.objects-update-popup .popup-container :nth-last-child(1 of .form-inputbox) input {
-  height: max-content;
-  padding-top: 12px;    
-  padding-bottom: 100px;
-}
-
-
-.objects-update-popup .popup-container .categories-register {
-    display: grid;
-    gap: 10px;
-}
-
-.objects-update-popup .popup-container .categories-display {
-    display: grid;
-    grid-template-rows: 1fr;
-    gap: 10px;
-
-}
-
-
-.objects-update-popup .popup-container .categories-display .filter-container {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 20px;
-    margin-bottom: 15px;
-}
-.objects-update-popup .popup-container .categories-display .filter-container {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #7B2EF2 rgba(255, 255, 255, 0.08);
-}
-
-.objects-update-popup .popup-container .categories-display .filter-container::-webkit-scrollbar {
-  height: 5px;
-}
-
-.objects-update-popup .popup-container .categories-display .filter-container::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 9999px;
-}
-
-.objects-update-popup .popup-container .categories-display .filter-container::-webkit-scrollbar-thumb {
-  background-color: #7B2EF2;
-  border-radius: 9999px;
-  cursor: pointer;
-}
-
-.objects-update-popup .popup-container .categories-display .filter-container::-webkit-scrollbar-thumb:hover {
-  background-color: #9353F6;
-}
-
-.objects-update-popup .popup-container .categories-display .filter-container li{
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-}
-
-.objects-update-popup .create-category-container {
+.objects-update-popup .create-object-container {
     display: flex;
     flex-direction: column;
     gap: 20px;
-
 }
 
-.objects-update-popup .popup-container  .create-category-btn {
+
+.objects-update-popup .modal-header {
     display: flex;
-    background-color: transparent;
-    border: 1px solid #9d00fff9;
-    padding: 10px 18px;
-    color: var(--main-purple);
-    border-radius: 20px;
-    white-space: nowrap;
-    width: max-content;
-    height: max-content;
-    text-transform: capitalize;
-    font-weight: 500;
-    color: #e400d5;
-
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    padding-right: 32px;
 }
 
+.objects-update-popup .modal-header h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--title-color);
+    line-height: 1.25;
+}
 
-.objects-update-popup .create-object-container .opened-inputbox {
-    display: none;
+.objects-update-popup .modal-subtitle {
+    font-size: 0.875rem;
+    color: var(--paragraph-color);
+    line-height: 1.5;
+}
+
+.objects-update-popup .categories-register {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.objects-update-popup .categories-header {
+    display: flex;
     align-items: center;
-    gap: 20px;
-    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.create-object-container .opened-inputbox.visible {
+.objects-update-popup .create-category-btn {
+    background-color: rgba(123, 46, 242, 0.1);
+    border: 1px solid rgba(123, 46, 242, 0.35);
+    padding: 5px 12px;
+    color: var(--main-purple-hover);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.objects-update-popup .create-category-btn:hover {
+    background-color: rgba(123, 46, 242, 0.2);
+    border-color: var(--main-purple);
+    color: #fff;
+}
+
+.objects-update-popup .opened-inputbox {
     display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+    background-color: #0E0B16;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
 }
 
-
-.objects-update-popup .create-object-container .opened-inputbox button {
-    height: 100%;
-    padding: 5px 25px;
-}
-
-
-
-
-.objects-update-popup .popup-container  .bottom-popup {
-    display: flex;
-    justify-content: end;
-    gap: 15px;
-    border-top: 1px solid var(--border-color);
-    padding: 25px 0;
-}
-
-.objects-update-popup .popup-container  .bottom-popup .primary-button {
-    padding: 15px 40px;
-    font-size: 1.1rem;
-    border-radius: 10px;
-}
-
-
-.objects-update-popup .popup-container .create-object-container {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.objects-update-popup .popup-container form,
-.objects-update-popup .popup-container .create-object-container,
-.objects-update-popup .popup-container .categories-register,
-.objects-update-popup .popup-container .categories-display {
+.objects-update-popup .opened-inputbox input {
+    flex: 1;
     min-width: 0;
 }
 
-.objects-update-popup .popup-container .form-inputbox select {
+.objects-update-popup .opened-inputbox .primary-button {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.objects-update-popup .categories-display .filter-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--main-purple) rgba(255, 255, 255, 0.06);
+}
+
+.objects-update-popup .categories-display .filter-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.objects-update-popup .categories-display .filter-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+}
+
+.objects-update-popup .categories-display .filter-container::-webkit-scrollbar-thumb {
+    background-color: var(--main-purple);
+    border-radius: 9999px;
+}
+
+
+.objects-update-popup .two-columns-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+
+
+.objects-update-popup input[type="date"] {
+    color-scheme: dark;
+}
+
+
+.objects-update-popup .create-object-container > .form-inputbox:last-of-type input {
+    padding-top: 12px;
+    padding-bottom: 64px;
+}
+
+
+.objects-update-popup .form-inputbox select {
     display: block;
     width: 100%;
     min-width: 0;
-    padding: 12px;
+    padding: 12px 14px;
     background-color: var(--background-website);
-    color: #fff;
+    color: var(--title-color);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
     outline: none;
     cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.objects-update-popup .popup-container .form-inputbox select:focus {
+.objects-update-popup .form-inputbox select:focus {
     border-color: var(--main-purple);
+    box-shadow: 0 0 0 3px var(--purple-glow);
 }
 
-.objects-update-popup .popup-container .form-inputbox select option {
-    background-color: var(--background-website);
-    color: #fff;
+.objects-update-popup .form-inputbox select option {
+    background-color: var(--card-background);
+    color: var(--title-color);
 }
 
-@media (max-width: 768px) {
-    .objects-update-popup .popup-container .create-object-container {
-        padding: 24px 20px 10px;
+
+.objects-update-popup .error-message {
+
+    color: #e03232;
+    font-size: 1.1rem;
+    
+}
+
+
+.objects-update-popup .bottom-popup {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 4px;
+}
+
+.objects-update-popup .bottom-popup .primary-button {
+    padding: 12px 26px;
+    font-size: 0.95rem;
+}
+
+.objects-update-popup .bottom-popup button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+@media (max-width: 640px) {
+    .objects-update-popup .popup-container {
+        padding: 2.25rem 1.25rem 1.5rem;
     }
 
-    .objects-update-popup .popup-container .create-object-container h1 {
-        font-size: 1.4rem;
-        padding-right: 30px; /* espaço para o botão X */
+    .objects-update-popup .modal-header h1 {
+        font-size: 1.3rem;
     }
 
-    /* Data e Imagem empilhadas (ocupam as duas colunas) */
-    .objects-update-popup .popup-container .form-inputbox:nth-of-type(4),
-    .objects-update-popup .popup-container .form-inputbox:nth-of-type(5) {
-        grid-column: 1 / 3;
+    .objects-update-popup .two-columns-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
-    .objects-update-popup .create-object-container .opened-inputbox {
+    .objects-update-popup .opened-inputbox {
         flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
     }
 
-    .objects-update-popup .create-object-container .opened-inputbox button {
-        height: auto;
-        padding: 12px 25px;
-    }
-
-    .objects-update-popup .popup-container .bottom-popup {
+    .objects-update-popup .bottom-popup {
         flex-direction: column-reverse;
+        gap: 10px;
     }
 
-    .objects-update-popup .popup-container .bottom-popup button {
+    .objects-update-popup .bottom-popup .primary-button {
         width: 100%;
     }
 }

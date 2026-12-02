@@ -32,7 +32,7 @@ export default function Home() {
     <main className="home-main">
       <section className="top-section">
         <div className="text-box">
-          <span className="hero-badge">Achados &amp; Perdidos do Campus</span>
+         
           <h1>
             Perdeu algo? <br />
             <span className="highlighted-title">Talvez esteja aqui.</span>
