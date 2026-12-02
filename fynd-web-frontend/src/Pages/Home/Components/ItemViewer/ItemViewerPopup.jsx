@@ -5,6 +5,13 @@ import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import "./itemPopup.css";
 
 export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item}) {
+   function formatarStatus(texto) {
+    if(!texto) {
+      return ''
+    }
+  const textoLimpo = texto.toLowerCase().replaceAll('_', ' ');
+  return textoLimpo.charAt(0).toUpperCase() + textoLimpo.slice(1);
+}
   console.log("item: " + item)
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopupOpen}>
@@ -21,10 +28,10 @@ export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item}) {
 
           <div className="local-card">
             <p className="topic-text">DATA</p>
-            <p className="info-value">{item.nome}</p>
+            <p className="info-value">{item.dataEncontrado}</p>
           </div>
-          <p>{item.nome}</p>
-          <p className="bordered-status-text">{item.status}</p>
+          <p>Descriçao: {item.descricao?.toLowerCase()}</p>
+          <p className="bordered-status-text">{formatarStatus(item.status)}</p>
         </div>
       </div>
       <form action="#">

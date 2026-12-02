@@ -23,3 +23,15 @@ export default async function getCategories() {
     return categoriesTest;
   }
 }
+
+
+export async function postCategory(category) {
+  try {
+  const response = await axios.post("/categorias", {nome: category});
+  return response.data;
+
+  }
+  catch(error) {
+    console.log("HTTP Error: " + error)
+  }
+}

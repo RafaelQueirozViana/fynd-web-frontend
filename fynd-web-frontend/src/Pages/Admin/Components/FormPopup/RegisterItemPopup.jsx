@@ -14,6 +14,8 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
     categoriesList,
     currentCategory,
     setCurrentCategory,
+    setNewCategoryValue,
+    postNewCategory,
     categoryError,
     isCategoriesLoading,
   } = useCategories({id: 1, nome: "acessórios"});
@@ -62,8 +64,8 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
                 </button>
              
              <div className={"opened-inputbox" + (categoryOpened ? " visible" : "") }>
-                <InputField placeholder="Digite a nova categoria" />
-                <Button text="Adicionar"/>
+                <InputField placeholder="Digite a nova categoria" onChange={(event) => setNewCategoryValue(event.target.value)} />
+                <Button text="Adicionar" onClick={() => postNewCategory()}/>
               </div>
              
               </div>

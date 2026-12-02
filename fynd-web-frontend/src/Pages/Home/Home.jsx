@@ -105,21 +105,6 @@ export default function Home() {
           />
         </aside>
       )}
-
-      <button
-        onClick={async () => {
-          // try {
-          //   const resposta = await postObjectRegister(objetoTeste);
-          //   console.log("Sucesso:", resposta);
-          //   alert("Deu certo! Produto cadastrado.");
-          // } catch (erro) {
-          //   console.error("Falhou:", erro);
-          //   alert("Deu erro ao cadastrar! Olhe o console (F12).");
-          // }
-        }}
-      >
-        Clica pra teste
-      </button>
     </>
   );
 }
