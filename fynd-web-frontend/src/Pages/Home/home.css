@@ -1,69 +1,92 @@
-.webpage-container {
-    display: grid;
-    gap: 35px;
+.home-main {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
 }
-
 .top-section {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
     padding-top: var(--section-top-spacing);
 }
 
-.top-section  h1 {
-    color: var(--title-color);
-    font-size: 3.5rem;
+.top-section .text-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.top-section .text-box {
-    display: grid;
-    gap: 15px;
+.hero-badge {
+    display: inline-block;
+    width: max-content;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--main-purple-hover);
+    background-color: rgba(123, 46, 242, 0.1);
+    border: 1px solid rgba(123, 46, 242, 0.28);
+    border-radius: 999px;
+}
+
+.top-section h1 {
+    color: var(--title-color);
+    font-size: clamp(2.2rem, 4.8vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.12;
 }
 
 .top-section .text-box .highlighted-title {
     color: var(--main-purple);
-}
-
-.top-section .text-box .search-input {
-    margin-top: 10px;
+    display: inline-block;
 }
 
 .top-section .text-box p {
-    line-height: 25px;
-    font-size: 17px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: 560px;
+}
+
+.hero-search-wrapper {
+    margin-top: 8px;
+    max-width: 520px;
+}
+
+.found-objects-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .section-title {
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: 1.35rem;
+    font-weight: 600;
 }
 
-
-@media (max-width: 1024px) {
-    .top-section {
-        grid-template-columns: 1fr 1.5fr;
-    }
+.items-count-badge {
+    font-size: 0.85rem;
+    color: var(--paragraph-color);
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    padding: 4px 12px;
+    border-radius: 999px;
 }
 
 @media (max-width: 768px) {
-    .webpage-container {
-        gap: 24px;
-    }
-
-    .top-section {
-        grid-template-columns: 1fr;
+    .home-main {
+        gap: 28px;
     }
 
     .top-section .text-box p {
-        font-size: 16px;
-        line-height: 1.6;
+        font-size: 0.95rem;
     }
 
     .section-title {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
     }
-
-
-    
 }
-
-

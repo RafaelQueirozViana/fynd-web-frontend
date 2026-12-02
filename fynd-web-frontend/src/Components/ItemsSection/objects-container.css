@@ -12,6 +12,7 @@
     border-radius: 20px;
     padding: 20px 0;
     text-transform: capitalize;
+    cursor: pointer;
 }
 
 .items-container .object-image {

@@ -2,13 +2,18 @@
 
 :root {
     --main-purple: #7B2EF2;
+    --main-purple-hover: #8E48FA;
+    --purple-glow: rgba(123, 46, 242, 0.14);
     --paragraph-color: #9C94AE;
+    --muted-text: #6E6680;
     --background-website: #0B0812;
     --card-background: #14101E;
+    --card-hover: #191426;
     --title-color: #F3EFFA;
-    --border-color: #2A2338;
-    --page-width: 1600px;
-    --section-top-spacing: 4rem;
+    --border-color: #261F36;
+    --border-hover: #3D3156;
+    --page-width: 1280px;
+    --section-top-spacing: 3.5rem;
 }
 
 * {
@@ -19,48 +24,69 @@
 
 body {
     background-color: var(--background-website);
-    height: 200vh;
+    background-image: radial-gradient(circle at 50% -10%, var(--purple-glow) 0%, transparent 55%);
+    background-repeat: no-repeat;
+    min-height: 100vh;
     font-family: "Inter", sans-serif;
+    color: var(--title-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-ul,li {
+ul, li {
     list-style: none;
 }
 
-
-
 a {
     text-decoration: none;
+    color: inherit;
 }
 
-h1,h2 {
-    color: #fff;
+h1, h2, h3 {
+    color: var(--title-color);
+    letter-spacing: -0.02em;
 }
 
 p {
     color: var(--paragraph-color);
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 label {
     color: var(--paragraph-color);
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
 button {
-    font-size: 16px;
+    font-family: inherit;
+    font-size: 15px;
     border: none;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
+input {
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--main-purple) !important;
+    box-shadow: 0 0 0 3px var(--purple-glow);
+}
 
 .webpage-container {
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: 0 15px;
+    padding: 0 24px 64px;
 }
 
 img {
     max-width: 100%;
+    display: block;
 }
 
 @media (max-width: 768px) {
@@ -68,7 +94,7 @@ img {
         --section-top-spacing: 2rem;
     }
 
-    p {
-        font-size: 15px;
+    .webpage-container {
+        padding: 0 16px 48px;
     }
 }

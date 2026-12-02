@@ -4,36 +4,46 @@ import Button from "../../../../Components/Button/Button";
 import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import "./itemPopup.css";
 
-export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item}) {
-   function formatarStatus(texto) {
-    if(!texto) {
-      return ''
-    }
-  const textoLimpo = texto.toLowerCase().replaceAll('_', ' ');
-  return textoLimpo.charAt(0).toUpperCase() + textoLimpo.slice(1);
-}
-  console.log("item: " + item)
+export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item }) {
+  function formatarStatus(texto) {
+    if (!texto) return "";
+    const textoLimpo = texto.toLowerCase().replaceAll("_", " ");
+    return textoLimpo.charAt(0).toUpperCase() + textoLimpo.slice(1);
+  }
+
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopupOpen}>
       <div className="object-info-box">
-        <img src={item.imagemUrl} />
-        <p className="bordered-status-text">{item.categoria}</p>
+        <div className="object-image-container">
+          <img src={item.imagemUrl} alt={item.nome} />
+        </div>
+
+        <span className="bordered-status-text">{item.categoria}</span>
         <h2 className="object-name">{item.nome}</h2>
 
         <div className="found-local">
           <div className="local-card">
-            <p className="topic-text">ENCONTRADO EM</p>
+            <p className="topic-text">Encontrado em</p>
             <p className="info-value">{item.encontradoEm}</p>
           </div>
 
           <div className="local-card">
-            <p className="topic-text">DATA</p>
+            <p className="topic-text">Data</p>
             <p className="info-value">{item.dataEncontrado}</p>
           </div>
-          <p>Descriçao: {item.descricao?.toLowerCase()}</p>
-          <p className="bordered-status-text">{formatarStatus(item.status)}</p>
+
+          {item.descricao && (
+            <p className="object-description">
+              Descrição: {item.descricao}
+            </p>
+          )}
+
+          <span className="bordered-status-text">
+            {formatarStatus(item.status)}
+          </span>
         </div>
       </div>
+
       <form action="#">
         <div className="owner-form">
           <div className="form-top">
@@ -68,6 +78,7 @@ export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item}) {
 
           <div className="buttons-container">
             <Button
+              type="button"
               text="Cancelar"
               subclass="black"
               onClick={togglePopupOpen}

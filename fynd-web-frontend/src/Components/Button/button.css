@@ -1,15 +1,25 @@
 .primary-button {
     background-color: var(--main-purple);
-    padding: 10px 15px;
-    font-size: 16px;
+    padding: 12px 20px;
     border-radius: 10px;
     height: max-content;
     color: #fff;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
- .primary-button.black {
-    background-color: #1B1528;
-    border: 1px solid var(--border-color);
+.primary-button:hover {
+    background-color: var(--main-purple-hover);
+}
 
+.primary-button.black {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--paragraph-color);
+}
+
+.primary-button.black:hover {
+    border-color: var(--border-hover);
+    color: var(--title-color);
+    background-color: rgba(255, 255, 255, 0.03);
 }
