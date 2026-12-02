@@ -36,12 +36,23 @@ export default function Admin() {
     togglePopupOpen();
   };
 
-  
+  const handleLogout = () => {
+    sessionStorage.removeItem("isLogged");
+    window.location.href = "/login";
+  };
+
+  const handleDelete = (item) => {
+    const confirmed = window.confirm(
+      `Tem certeza que deseja deletar o objeto "${item.nome}"?`
+    );
+
+    if (confirmed) {
+      deleteRequireItem(item.id);
+    }
+  };
 
   return (
     <>
-    
-
       <section className="admin-top">
         <div className="text-box">
           <h1>Objetos cadastrados</h1>
@@ -62,6 +73,7 @@ export default function Admin() {
 
         <div className="admin-actions">
           <Button onClick={togglePopupOpen} text="Cadastrar Objeto" />
+          <Button onClick={handleLogout} text="Sair" subclass="delete-btn" />
         </div>
       </section>
 
@@ -75,7 +87,7 @@ export default function Admin() {
             <div className="buttons-container">
               <Button
                 text="Deletar"
-                onClick={() => deleteRequireItem(item.id)}
+                onClick={() => handleDelete(item)}
                 subclass="delete-btn"
               />
               <Button

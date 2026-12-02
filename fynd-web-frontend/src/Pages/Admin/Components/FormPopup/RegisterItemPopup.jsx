@@ -25,16 +25,82 @@ export default function RegisterItemPopup({
     isCategoriesLoading,
   } = useCategories({ id: 1, nome: "acessórios" });
 
-  const { formData, handleFormData, postFormObject,updateFormObject } = useForm(
+  const { formData, handleFormData, postFormObject, updateFormObject } = useForm(
     currentCategory,
     item,
     () => {
-      onSaved?.(); // recarrega a lista de objetos
-      togglePopup(); // fecha o popup
+      onSaved?.();
+      togglePopup();
     },
   );
 
   const [categoryOpened, setCategoryOpened] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [newCategoryError, setNewCategoryError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleInputChange = (event) => {
+    if (formError) setFormError("");
+    handleFormData(event);
+  };
+
+  const handleAddCategory = () => {
+    if (!newCategoryValue || !newCategoryValue.trim()) {
+      setNewCategoryError("Digite o nome da categoria.");
+      return;
+    }
+    setNewCategoryError("");
+    postNewCategory();
+  };
+
+  const handleSave = async () => {
+    if (isSaving) return;
+    setFormError("");
+
+    if (!formData?.nome?.trim()) {
+      setFormError("Por favor, informe o nome do objeto.");
+      return;
+    }
+
+    if (!currentCategory) {
+      setFormError("Selecione uma categoria para o objeto.");
+      return;
+    }
+
+    if (!formData?.dataEncontrado) {
+      setFormError("Informe a data em que o objeto foi encontrado.");
+      return;
+    }
+
+    const today = new Date().toISOString().split("T")[0];
+    if (formData.dataEncontrado > today) {
+      setFormError("A data não pode ser maior que o dia de hoje.");
+      return;
+    }
+
+    if (!formData?.encontradoEm?.trim()) {
+      setFormError("Informe o local onde o objeto foi encontrado.");
+      return;
+    }
+
+    if (!formData?.descricao?.trim()) {
+      setFormError("Adicione uma descrição para ajudar a identificar o objeto.");
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      if (item) {
+        await updateFormObject();
+      } else {
+        await postFormObject();
+      }
+    } catch (error) {
+      setFormError("Ocorreu um erro ao salvar o objeto. Tente novamente.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopup}>
@@ -50,9 +116,9 @@ export default function RegisterItemPopup({
             labelText="Nome do objeto"
             type="text"
             placeholder="Ex.: Fones de ouvido sem fio pretos"
-            onChange={handleFormData}
+            onChange={handleInputChange}
             name="nome"
-            value={formData?.nome}
+            value={formData?.nome || ""}
           />
 
           <div className="categories-register">
@@ -69,7 +135,10 @@ export default function RegisterItemPopup({
                 <button
                   type="button"
                   className="create-category-btn"
-                  onClick={() => setCategoryOpened(!categoryOpened)}
+                  onClick={() => {
+                    setCategoryOpened(!categoryOpened);
+                    setNewCategoryError("");
+                  }}
                 >
                   {categoryOpened ? "Cancelar seleção" : "+ Nova categoria"}
                 </button>
@@ -82,10 +151,14 @@ export default function RegisterItemPopup({
                   <InputField
                     placeholder="Digite a nova categoria"
                     value={newCategoryValue}
-                    onChange={(event) => setNewCategoryValue(event.target.value)}
+                    onChange={(event) => {
+                      setNewCategoryValue(event.target.value);
+                      if (newCategoryError) setNewCategoryError("");
+                    }}
                   />
-                  <Button type="button" text="Adicionar" onClick={() => postNewCategory()} />
+                  <Button type="button" text="Adicionar" onClick={handleAddCategory} />
                 </div>
+                {newCategoryError && <p className="error-message">{newCategoryError}</p>}
               </div>
             </div>
           </div>
@@ -95,9 +168,9 @@ export default function RegisterItemPopup({
             inputId="date-input"
             type="date"
             placeholder="dd/mm/aaaa"
-            onChange={handleFormData}
+            onChange={handleInputChange}
             name="dataEncontrado"
-            value={formData?.dataEncontrado}
+            value={formData?.dataEncontrado || ""}
           />
 
           <FormInputBox
@@ -105,8 +178,9 @@ export default function RegisterItemPopup({
             inputId="import-image-input"
             type="text"
             placeholder="Clique para importar imagem"
-            onChange={handleFormData}
+            onChange={handleInputChange}
             name="imagemUrl"
+            value={formData?.imagemUrl || ""}
           />
 
           <FormInputBox
@@ -114,9 +188,9 @@ export default function RegisterItemPopup({
             type="text"
             labelText="Local onde foi encontrado"
             placeholder="Ex.: Cantina, bloco B…"
-            onChange={handleFormData}
+            onChange={handleInputChange}
             name="encontradoEm"
-            value={formData?.encontradoEm}
+            value={formData?.encontradoEm || ""}
           />
 
           <FormInputBox
@@ -124,10 +198,12 @@ export default function RegisterItemPopup({
             type="text"
             labelText="Descrição"
             placeholder="Cor, marca, detalhes que ajudem o dono a reconhecer…"
-            onChange={handleFormData}
+            onChange={handleInputChange}
             name="descricao"
-            value={formData?.descricao}
+            value={formData?.descricao || ""}
           />
+
+          {formError && <p className="error-message">{formError}</p>}
 
           <div className="bottom-popup">
             <Button
@@ -135,8 +211,14 @@ export default function RegisterItemPopup({
               text="Cancelar"
               subclass="black"
               onClick={togglePopup}
+              disabled={isSaving}
             />
-            <Button type="button" text="Salvar" onClick={item ? () =>  updateFormObject(): () => postFormObject()} />
+            <Button
+              type="button"
+              text={isSaving ? "Salvando..." : "Salvar"}
+              onClick={handleSave}
+              disabled={isSaving}
+            />
           </div>
         </div>
       </form>

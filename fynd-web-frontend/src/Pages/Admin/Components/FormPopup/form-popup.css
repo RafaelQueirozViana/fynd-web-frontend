@@ -1,6 +1,7 @@
 .objects-update-popup .popup-container {
     padding: 0;
     margin: 0;
+    max-height: 1000px;
 }
 
 .objects-update-popup .popup-container .create-object-container{
