@@ -8,14 +8,19 @@ import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 import SearchInput from "../../Components/InputsField/SearchInput";
 
-
-const statusList = [{id: 1,nome:"AGUARDANDO_DONO"}, {id
-  :2,nome:"DEVOLVIDO"}];
-
-
+const statusList = [
+  { id: 1, nome: "AGUARDANDO_DONO" },
+  { id: 2, nome: "DEVOLVIDO" },
+];
 
 export default function Admin() {
-  const { objectsList, objectsError, isObjectsLoading,deleteRequireItem } = useObjects();
+  const {
+    objectsList,
+    objectsError,
+    isObjectsLoading,
+    deleteRequireItem,
+    refetchObjects,
+  } = useObjects();
   const [status, setStatus] = useState(statusList[0]);
   const { isPopupOpen, togglePopupOpen } = usePopup();
   const [itemToEdit, setItemToEdit] = useState(null);
@@ -64,10 +69,7 @@ export default function Admin() {
             <div className="buttons-container">
               <Button
                 text="Deletar"
-                onClick={() => {
-                  console.log(item.id)
-              deleteRequireItem(item.id)}
-                } 
+                onClick={() => deleteRequireItem(item.id)}
                 subclass="delete-btn"
               />
               <Button
@@ -85,6 +87,7 @@ export default function Admin() {
             isPopupOpen={isPopupOpen}
             togglePopup={closeEditModal}
             item={itemToEdit}
+            onSaved={refetchObjects}
           />
         </aside>
       )}

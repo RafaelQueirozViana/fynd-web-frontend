@@ -11,6 +11,7 @@ export default function useObjects() {
       setIsObjectLoading(true);
       const response = await getProductsApi();
       setObjectsList(response);
+      setObjectsError(null);
     } catch (error) {
       setObjectsError(error);
     } finally {
@@ -22,7 +23,8 @@ export default function useObjects() {
     try {
       setIsObjectLoading(true);
       const response = await deleteObjectApi(id);
-      console.log(response)
+      console.log(response);
+      await getRequireItems(); // atualiza a lista após deletar
     } catch (error) {
       setObjectsError(error);
     } finally {
@@ -34,5 +36,11 @@ export default function useObjects() {
     getRequireItems();
   }, []);
 
-  return { objectsList, objectsError, isObjectsLoading, deleteRequireItem };
+  return {
+    objectsList,
+    objectsError,
+    isObjectsLoading,
+    deleteRequireItem,
+    refetchObjects: getRequireItems,
+  };
 }

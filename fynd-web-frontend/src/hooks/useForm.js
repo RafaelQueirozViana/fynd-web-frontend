@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { postObjectApi } from "../Services/objectsService";
+import { postObjectApi, updateObjectApi } from "../Services/objectsService";
 
 // currentCategory pode ser um objeto {id, nome} ou uma string
 const getCategoryName = (category) => category?.nome ?? category ?? "";
 
 const today = () => new Date().toISOString().split("T")[0]; // YYYY-MM-DD
 
-export default function useForm(currentCategory, item) {
+export default function useForm(currentCategory, item, onSuccess) {
   const defaultData = {
     nome: "",
     descricao: "",
@@ -19,6 +19,7 @@ export default function useForm(currentCategory, item) {
   };
 
   const [formData, setFormData] = useState(defaultData);
+        console.log(formData);
 
   // mantém a categoria do form sincronizada com a categoria selecionada
   useEffect(() => {
@@ -35,9 +36,25 @@ export default function useForm(currentCategory, item) {
 
   async function postFormObject() {
     try {
-      console.log(formData);
       const response = await postObjectApi(formData);
       console.log(response);
+
+      if (!item) setFormData({ ...defaultData }); 
+      onSuccess?.(response); 
+      return response;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  async function updateFormObject() {
+    try {
+      console.log(formData);
+      const response = await updateObjectApi(formData);
+      console.log(response);
+
+      if (!item) setFormData({ ...defaultData }); 
+      onSuccess?.(response); // avisa quem chamou (atualiza lista, fecha popup...)
       return response;
     } catch (error) {
       console.log(error);
@@ -54,5 +71,5 @@ export default function useForm(currentCategory, item) {
     }));
   };
 
-  return { formData, handleFormData, setFormData, postFormObject };
+  return { formData, handleFormData, setFormData, postFormObject,updateFormObject };
 }

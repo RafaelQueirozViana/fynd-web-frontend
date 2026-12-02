@@ -8,7 +8,12 @@ import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import useForm from "../../../../hooks/useForm";
 import InputField from "../../../../Components/InputsField/InputField";
 
-export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
+export default function RegisterItemPopup({
+  isPopupOpen,
+  togglePopup,
+  item,
+  onSaved,
+}) {
   const {
     categoriesList,
     currentCategory,
@@ -20,9 +25,13 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
     isCategoriesLoading,
   } = useCategories({ id: 1, nome: "acessórios" });
 
-  const { formData, handleFormData, postFormObject } = useForm(
+  const { formData, handleFormData, postFormObject,updateFormObject } = useForm(
     currentCategory,
     item,
+    () => {
+      onSaved?.(); // recarrega a lista de objetos
+      togglePopup(); // fecha o popup
+    },
   );
 
   const [categoryOpened, setCategoryOpened] = useState(false);
@@ -127,7 +136,7 @@ export default function RegisterItemPopup({ isPopupOpen, togglePopup, item }) {
               subclass="black"
               onClick={togglePopup}
             />
-            <Button type="button" text="Salvar" onClick={() => postFormObject()} />
+            <Button type="button" text="Salvar" onClick={item ? () =>  updateFormObject(): () => postFormObject()} />
           </div>
         </div>
       </form>

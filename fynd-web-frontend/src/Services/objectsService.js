@@ -28,9 +28,6 @@ export default async function getProductsApi() {
 
 export async function postObjectApi(itemToRegister) {
   try {
-    
-
-
     const response = await axios.post("/produtos", itemToRegister);
     return response.data;
   } catch (error) {
@@ -45,5 +42,15 @@ export async function deleteObjectApi(id) {
     return response.data;
   } catch (error) {
     console.log(error);
+  }
+}
+
+export async function updateObjectApi(updatedItem) {
+  try {
+    const response = await axios.put(`/produtos/${updatedItem.id}`, updatedItem);
+    return response.data;
+  } catch (error) {
+    console.log("HTTP PUT ERROR: " + error);
+    throw error;
   }
 }
