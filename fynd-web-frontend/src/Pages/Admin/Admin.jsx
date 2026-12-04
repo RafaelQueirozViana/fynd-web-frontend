@@ -15,6 +15,21 @@ const statusList = [
   { id: 2, nome: "DEVOLVIDO" },
 ];
 
+const testOwners = [
+ {
+name: "gabriel",
+ email: "gabriel@gmail.com",
+  detail: "found today",
+},
+{
+name: "pedro",
+email: "pedro@gmail.com",
+detail: "found today",
+},
+          ]
+
+
+
 export default function Admin() {
   const {
     objectsList,
@@ -127,18 +142,7 @@ export default function Admin() {
         <ViewOwnersPopup
           isPopupOpen={ownersPopupOpen}
           togglePopup={handleOwnersPopup}
-          ownersList={[
-            {
-              name: "gabriel",
-              email: "gabriel@gmail.com",
-              detail: "found today",
-            },
-            {
-              name: "gabriel",
-              email: "gabriel@gmail.com",
-              detail: "found today",
-            },
-          ]}
+          ownersList={ownersList}
         />
       )}
     </>

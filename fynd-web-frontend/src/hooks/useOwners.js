@@ -20,6 +20,7 @@ export default function useOwners() {
   }
 
   async function postOwner(ownerData) {
+    console.log("posted! ", ownerData)
     setOwnerIsLoading(true);
     try {
       const response = await postOwnerApi();

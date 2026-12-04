@@ -1,14 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import FormInputBox from "../../../../Components/Form/FormInputBox";
 import Button from "../../../../Components/Button/Button";
 import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import "./itemPopup.css";
 import useForm from "../../../../hooks/useForm";
+import useOwners from "../../../../hooks/useOwners";
 
 export default function ItemViewerPopup({
   isPopupOpen,
   togglePopupOpen,
   item,
+  onSaved,
 }) {
   function formatarStatus(texto) {
     if (!texto) return "";
@@ -16,17 +18,55 @@ export default function ItemViewerPopup({
     return textoLimpo.charAt(0).toUpperCase() + textoLimpo.slice(1);
   }
 
-    const ownerStructure = {
+  const { postOwner } = useOwners();
+  const ownerStructure = {
     nome: "",
     email: "",
     descricao: "",
-    objectId: item.id
+    objectId: item?.id,
   };
 
-  const {formData, handleInputChange, postFormObject} = useForm({defaultData: ownerStructure});
+  const { formData, setFormData, handleInputChange, isSaving, setIsSaving } =
+    useForm({
+      defaultData: ownerStructure,
+    });
 
-  console.log(formData)
-  
+  const [formError, setFormError] = useState("");
+
+  async function handleSave() {
+    if (isSaving) return;
+    setFormError("");
+
+    if (!formData?.nome?.trim()) {
+      setFormError("Por favor, informe o seu nome completo.");
+      return;
+    }
+
+    if (!formData?.email?.trim()) {
+      setFormError("Informe um e-mail ou telefone para contato.");
+      return;
+    }
+
+    if (!formData?.descricao?.trim()) {
+      setFormError(
+        "Adicione um detalhe que ajude a comprovar que você é o dono.",
+      );
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      await postOwner(formData);
+      setFormData({ ...ownerStructure });
+      onSaved?.();
+      togglePopupOpen();
+    } catch (error) {
+      setFormError("Ocorreu um erro inesperado");
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopupOpen}>
       <div className="object-info-box">
@@ -75,6 +115,7 @@ export default function ItemViewerPopup({
             type="text"
             placeholder="Ex.: Maria Oliveira"
             name="nome"
+            value={formData?.nome || ""}
             onChange={handleInputChange}
           />
 
@@ -84,17 +125,21 @@ export default function ItemViewerPopup({
             type="text"
             placeholder="Ex.: maria@email.com"
             name="email"
+            value={formData?.email || ""}
             onChange={handleInputChange}
           />
 
           <FormInputBox
-            labelText="Algum detalhe que só o dono saberia"
+            labelText="Algum detalhe que só o dono saberia *"
             inputId="detail-input"
             type="text"
             placeholder="Ex.: uma das chaves é do cadeado da bicicleta"
             name="descricao"
+            value={formData?.descricao || ""}
             onChange={handleInputChange}
           />
+
+          {formError && <p className="error-message">{formError}</p>}
 
           <div className="buttons-container">
             <Button
@@ -102,8 +147,14 @@ export default function ItemViewerPopup({
               text="Cancelar"
               subclass="black"
               onClick={togglePopupOpen}
+              disabled={isSaving}
             />
-            <Button text="Enviar solicitação" />
+            <Button
+              type="button"
+              text={isSaving ? "Enviando..." : "Enviar solicitação"}
+              onClick={handleSave}
+              disabled={isSaving}
+            />
           </div>
         </div>
       </form>

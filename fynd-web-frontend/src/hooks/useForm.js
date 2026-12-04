@@ -1,68 +1,77 @@
 import { useEffect, useState } from "react";
 import { postObjectApi, updateObjectApi } from "../Services/objectsService";
 
-// currentCategory pode ser um objeto {id, nome} ou uma string
 const getCategoryName = (category) => category?.nome ?? category ?? "";
 
-export default function useForm({item, defaultData, currentCategory, onSuccess}) {
-
+export default function useForm({ item, defaultData, currentCategory, onSuccess }) {
   const [formData, setFormData] = useState(defaultData);
+  const [formError, setFormError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    if(!currentCategory) return;
+    if (!currentCategory) return;
 
-    // mantém a categoria do form sincronizada com a categoria selecionada se a categoria for passada como parametro
     setFormData((prev) => ({
       ...prev,
       categoria: getCategoryName(currentCategory),
     }));
   }, [currentCategory]);
 
-
-  // modo edição: carrega os dados do item
   useEffect(() => {
     if (item) setFormData(item);
   }, [item]);
 
   async function postFormObject() {
+    setIsSaving(true);
+    setFormError("");
     try {
       const response = await postObjectApi(formData);
-      console.log(response);
 
-      if (!item) setFormData({ ...defaultData }); 
-      onSuccess?.(response); 
+      if (!item) setFormData({ ...defaultData });
+      onSuccess?.(response);
       return response;
     } catch (error) {
-      console.log(error);
+      setFormError("Ocorreu um erro ao salvar o objeto. Tente novamente.");
+      throw error;
+    } finally {
+      setIsSaving(false);
     }
   }
-
 
   async function updateFormObject() {
+    setIsSaving(true);
+    setFormError("");
     try {
-      console.log(formData);
       const response = await updateObjectApi(formData);
-      console.log(response);
 
-      if (!item) setFormData({ ...defaultData }); 
-      onSuccess?.(response); // avisa quem chamou (atualiza lista, fecha popup...)
+      if (!item) setFormData({ ...defaultData });
+      onSuccess?.(response);
       return response;
     } catch (error) {
-      console.log(error);
+      setFormError("Ocorreu um erro ao atualizar o objeto. Tente novamente.");
+      throw error;
+    } finally {
+      setIsSaving(false);
     }
   }
 
-   const handleInputChange = ({target}) => {
-      const {name, value} = target;
-        console.log(formData);
-    
-      setFormData((prev) => ({
-       ...prev,
-       [name]: value,
-      }))
-      }
+  const handleInputChange = ({ target }) => {
+    const { name, value } = target;
 
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-
-  return { formData, handleInputChange, setFormData, postFormObject,updateFormObject };
+  return {
+    formData,
+    handleInputChange,
+    postFormObject,
+    updateFormObject,
+    formError,
+    setFormError,
+    setIsSaving,
+    isSaving,
+  };
 }

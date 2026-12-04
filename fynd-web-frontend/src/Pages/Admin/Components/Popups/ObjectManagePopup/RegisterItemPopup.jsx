@@ -14,18 +14,24 @@ export default function RegisterItemPopup({
   item,
   onSaved,
 }) {
-    const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toISOString().split("T")[0];
 
-  const {categoriesList,currentCategory,setCurrentCategory,newCategoryValue,setNewCategoryValue,postNewCategory,categoryError, isCategoriesLoading,} = useCategories({ id: 1, nome: "acessórios" });
-
+  const {
+    categoriesList,
+    currentCategory,
+    setCurrentCategory,
+    newCategoryValue,
+    setNewCategoryValue,
+    postNewCategory,
+    categoryError,
+    isCategoriesLoading,
+  } = useCategories({ id: 1, nome: "acessórios" });
 
   const [categoryOpened, setCategoryOpened] = useState(false);
   const [formError, setFormError] = useState("");
   const [newCategoryError, setNewCategoryError] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
 
-
-   const itemStructure = {
+  const itemStructure = {
     nome: "",
     descricao: "",
     quantidade: 0,
@@ -36,21 +42,15 @@ export default function RegisterItemPopup({
     status: "AGUARDANDO_DONO",
   };
 
-const { formData, handleInputChange, postFormObject, updateFormObject } = useForm({
-  item,
-  defaultData: itemStructure,
-  currentCategory,
-  onSuccess: () => {
-    onSaved?.();
-    togglePopup();
-  },
-});
-
-
-  // const handleInputChange = (event) => {
-  //   if (formError) setFormError("");
-  //   handleFormData(event);
-  // };
+  const { formData, handleInputChange,postFormObject, updateFormObject, isSaving,} = useForm({
+    item,
+    defaultData: itemStructure,
+    currentCategory,
+    onSuccess: () => {
+      onSaved?.();
+      togglePopup();
+    },
+  });
 
   const handleAddCategory = () => {
     if (!newCategoryValue || !newCategoryValue.trim()) {
@@ -61,7 +61,6 @@ const { formData, handleInputChange, postFormObject, updateFormObject } = useFor
     postNewCategory();
   };
 
-  //form verification
   async function handleSave() {
     if (isSaving) return;
     setFormError("");
@@ -98,7 +97,6 @@ const { formData, handleInputChange, postFormObject, updateFormObject } = useFor
       return;
     }
 
-    setIsSaving(true);
     try {
       if (item) {
         await updateFormObject();
@@ -107,10 +105,8 @@ const { formData, handleInputChange, postFormObject, updateFormObject } = useFor
       }
     } catch (error) {
       setFormError("Ocorreu um erro ao salvar o objeto. Tente novamente.");
-    } finally {
-      setIsSaving(false);
     }
-  };
+  }
 
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopup}>
