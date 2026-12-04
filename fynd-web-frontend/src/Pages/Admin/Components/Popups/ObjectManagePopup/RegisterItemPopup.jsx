@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import FormInputBox from "../../../../Components/Form/FormInputBox";
-import FilterContainer from "../../../../Components/Filters/FilterContainer";
-import useCategories from "../../../../hooks/useCategories";
-import Button from "../../../../Components/Button/Button";
+import FormInputBox from "../../../../../Components/Form/FormInputBox";
+import FilterContainer from "../../../../../Components/Filters/FilterContainer";
+import useCategories from "../../../../../hooks/useCategories";
+import Button from "../../../../../Components/Button/Button";
 import "./form-popup.css";
-import PopupContainer from "../../../../Components/Popup/PopupContainer";
-import useForm from "../../../../hooks/useForm";
-import InputField from "../../../../Components/InputsField/InputField";
+import PopupContainer from "../../../../../Components/Popup/PopupContainer";
+import useForm from "../../../../../hooks/useForm";
+import InputField from "../../../../../Components/InputsField/InputField";
 
 export default function RegisterItemPopup({
   isPopupOpen,
@@ -82,7 +82,7 @@ export default function RegisterItemPopup({
 
     if (!formData?.descricao?.trim()) {
       setFormError(
-        "Adicione uma descrição para ajudar a identificar o objeto."
+        "Adicione uma descrição para ajudar a identificar o objeto.",
       );
       return;
     }
@@ -111,7 +111,6 @@ export default function RegisterItemPopup({
       >
         <div className="create-object-container">
           <div className="modal-header">
-       
             <h1>
               {item ? "Editar informações do objeto" : "Cadastrar objeto"}
             </h1>

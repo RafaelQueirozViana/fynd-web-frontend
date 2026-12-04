@@ -2,8 +2,6 @@ import axios from "axios";
 
 axios.defaults.baseURL = "https://fynd-back-end.onrender.com/api/";
 
-
-
 const postTesteAgr = {
   nome: "Garrafa térmica preta",
   descricao: "Garrafa de metal preta com adesivo de banda na lateral.",
@@ -13,16 +11,16 @@ const postTesteAgr = {
   dataEncontrado: "2026-11-28",
   categoria: "outros",
   status: "AGUARDANDO_DONO",
-}
+};
 
 export default async function getProductsApi() {
   try {
-   const response = await axios.get("/produtos");
-  
+    const response = await axios.get("/produtos");
+
     return response.data;
   } catch (error) {
     console.log("API indisponível. Utilizando dados locais:", error);
-    return testeObjects;
+    return error;
   }
 }
 
@@ -47,7 +45,10 @@ export async function deleteObjectApi(id) {
 
 export async function updateObjectApi(updatedItem) {
   try {
-    const response = await axios.put(`/produtos/${updatedItem.id}`, updatedItem);
+    const response = await axios.put(
+      `/produtos/${updatedItem.id}`,
+      updatedItem,
+    );
     return response.data;
   } catch (error) {
     console.log("HTTP PUT ERROR: " + error);

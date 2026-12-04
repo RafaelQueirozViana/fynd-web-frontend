@@ -3,7 +3,7 @@ import FilterContainer from "../../Components/Filters/FilterContainer";
 import Button from "../../Components/Button/Button";
 import "./admin.css";
 import ItemsListContainer from "../../Components/ItemsSection/ItemsListContainer";
-import RegisterItemPopup from "./Components/FormPopup/RegisterItemPopup";
+import RegisterItemPopup from "./Components/Popups/ObjectManagePopup/RegisterItemPopup";
 import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 import SearchInput from "../../Components/InputsField/SearchInput";
@@ -35,6 +35,10 @@ export default function Admin() {
     setItemToEdit(null);
     togglePopupOpen();
   };
+
+  
+
+
 
   const handleLogout = () => {
     sessionStorage.removeItem("isLogged");
@@ -82,8 +86,12 @@ export default function Admin() {
           nameFilter={nameToFilter}
           renderExtraContent={(item) => (
             <div className="buttons-container">
-          
-         
+              <Button
+                subclass="owners-btn"
+                text="Donos"
+                onClick={togglePopupOpen}
+              />
+              <div className="buttons-flex">
                 <Button
                   text="Deletar"
                   onClick={() => handleDelete(item)}
@@ -93,7 +101,7 @@ export default function Admin() {
                   onClick={() => openEditModal(item)}
                   text="Alterar status"
                 />
-              
+              </div>
             </div>
           )}
         ></ItemsListContainer>
