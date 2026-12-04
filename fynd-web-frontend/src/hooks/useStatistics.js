@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import getStatistics from "../Services/statisticsService";
 
 export default function useStatistics() {
-  const [statisticsData, setStatisticsData] = useState(0);
+  const [statisticsData, setStatisticsData] = useState(null);
 
   async function getRequireStatistics() {
     try {
@@ -16,10 +16,6 @@ export default function useStatistics() {
   useEffect(() => {
     getRequireStatistics();
   }, []);
-
-  console.log(statisticsData)
-
-
 
   return [statisticsData];
 }
