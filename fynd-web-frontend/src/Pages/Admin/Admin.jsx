@@ -7,6 +7,8 @@ import RegisterItemPopup from "./Components/Popups/ObjectManagePopup/RegisterIte
 import useObjects from "../../hooks/useObjects";
 import usePopup from "../../hooks/usePopup";
 import SearchInput from "../../Components/InputsField/SearchInput";
+import useOwners from "../../hooks/useOwners";
+import ViewOwnersPopup from "./Components/Popups/OwnersPopup/ViewOwnersPopup";
 
 const statusList = [
   { id: 1, nome: "AGUARDANDO_DONO" },
@@ -25,6 +27,13 @@ export default function Admin() {
   const { isPopupOpen, togglePopupOpen } = usePopup();
   const [itemToEdit, setItemToEdit] = useState(null);
   const [nameToFilter, setNameToFilter] = useState("");
+  const { ownersList, ownerIsLoading, ownerError } = useOwners();
+
+  const [ownersPopupOpen, setOwnersPopupOpen] = useState(false);
+
+  const handleOwnersPopup = () => {
+    setOwnersPopupOpen(!ownersPopupOpen);
+  };
 
   const openEditModal = (item) => {
     togglePopupOpen();
@@ -35,10 +44,6 @@ export default function Admin() {
     setItemToEdit(null);
     togglePopupOpen();
   };
-
-  
-
-
 
   const handleLogout = () => {
     sessionStorage.removeItem("isLogged");
@@ -89,7 +94,7 @@ export default function Admin() {
               <Button
                 subclass="owners-btn"
                 text="Donos"
-                onClick={togglePopupOpen}
+                onClick={handleOwnersPopup}
               />
               <div className="buttons-flex">
                 <Button
@@ -116,6 +121,25 @@ export default function Admin() {
             onSaved={refetchObjects}
           />
         </aside>
+      )}
+
+      {ownersPopupOpen != true ? null : (
+        <ViewOwnersPopup
+          isPopupOpen={ownersPopupOpen}
+          togglePopup={handleOwnersPopup}
+          ownersList={[
+            {
+              name: "gabriel",
+              email: "gabriel@gmail.com",
+              detail: "found today",
+            },
+            {
+              name: "gabriel",
+              email: "gabriel@gmail.com",
+              detail: "found today",
+            },
+          ]}
+        />
       )}
     </>
   );
