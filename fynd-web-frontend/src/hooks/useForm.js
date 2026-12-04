@@ -4,30 +4,20 @@ import { postObjectApi, updateObjectApi } from "../Services/objectsService";
 // currentCategory pode ser um objeto {id, nome} ou uma string
 const getCategoryName = (category) => category?.nome ?? category ?? "";
 
-const today = () => new Date().toISOString().split("T")[0]; // YYYY-MM-DD
-
-export default function useForm(currentCategory, item, onSuccess) {
-  const defaultData = {
-    nome: "",
-    descricao: "",
-    quantidade: 0,
-    imagemUrl: "",
-    encontradoEm: "",
-    dataEncontrado: today(),
-    categoria: getCategoryName(currentCategory),
-    status: "AGUARDANDO_DONO",
-  };
+export default function useForm({item, defaultData, currentCategory, onSuccess}) {
 
   const [formData, setFormData] = useState(defaultData);
-        console.log(formData);
 
-  // mantém a categoria do form sincronizada com a categoria selecionada
   useEffect(() => {
+    if(!currentCategory) return;
+
+    // mantém a categoria do form sincronizada com a categoria selecionada se a categoria for passada como parametro
     setFormData((prev) => ({
       ...prev,
       categoria: getCategoryName(currentCategory),
     }));
   }, [currentCategory]);
+
 
   // modo edição: carrega os dados do item
   useEffect(() => {
@@ -47,6 +37,7 @@ export default function useForm(currentCategory, item, onSuccess) {
     }
   }
 
+
   async function updateFormObject() {
     try {
       console.log(formData);
@@ -61,15 +52,17 @@ export default function useForm(currentCategory, item, onSuccess) {
     }
   }
 
-  // usado pelos inputs
-  const handleFormData = ({ target }) => {
-    const { name, value } = target;
+   const handleInputChange = ({target}) => {
+      const {name, value} = target;
+        console.log(formData);
+    
+      setFormData((prev) => ({
+       ...prev,
+       [name]: value,
+      }))
+      }
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
 
-  return { formData, handleFormData, setFormData, postFormObject,updateFormObject };
+
+  return { formData, handleInputChange, setFormData, postFormObject,updateFormObject };
 }

@@ -14,32 +14,43 @@ export default function RegisterItemPopup({
   item,
   onSaved,
 }) {
-  const {
-    categoriesList,
-    currentCategory,
-    setCurrentCategory,
-    newCategoryValue,
-    setNewCategoryValue,
-    postNewCategory,
-    categoryError,
-    isCategoriesLoading,
-  } = useCategories({ id: 1, nome: "acessórios" });
+    const today = new Date().toISOString().split("T")[0];
 
-  const { formData, handleFormData, postFormObject, updateFormObject } =
-    useForm(currentCategory, item, () => {
-      onSaved?.();
-      togglePopup();
-    });
+  const {categoriesList,currentCategory,setCurrentCategory,newCategoryValue,setNewCategoryValue,postNewCategory,categoryError, isCategoriesLoading,} = useCategories({ id: 1, nome: "acessórios" });
+
 
   const [categoryOpened, setCategoryOpened] = useState(false);
   const [formError, setFormError] = useState("");
   const [newCategoryError, setNewCategoryError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
-  const handleInputChange = (event) => {
-    if (formError) setFormError("");
-    handleFormData(event);
+
+   const itemStructure = {
+    nome: "",
+    descricao: "",
+    quantidade: 0,
+    imagemUrl: "",
+    encontradoEm: "",
+    dataEncontrado: today,
+    categoria: currentCategory,
+    status: "AGUARDANDO_DONO",
   };
+
+const { formData, handleInputChange, postFormObject, updateFormObject } = useForm({
+  item,
+  defaultData: itemStructure,
+  currentCategory,
+  onSuccess: () => {
+    onSaved?.();
+    togglePopup();
+  },
+});
+
+
+  // const handleInputChange = (event) => {
+  //   if (formError) setFormError("");
+  //   handleFormData(event);
+  // };
 
   const handleAddCategory = () => {
     if (!newCategoryValue || !newCategoryValue.trim()) {
@@ -50,7 +61,8 @@ export default function RegisterItemPopup({
     postNewCategory();
   };
 
-  const handleSave = async () => {
+  //form verification
+  async function handleSave() {
     if (isSaving) return;
     setFormError("");
 
@@ -69,7 +81,6 @@ export default function RegisterItemPopup({
       return;
     }
 
-    const today = new Date().toISOString().split("T")[0];
     if (formData.dataEncontrado > today) {
       setFormError("A data não pode ser maior que o dia de hoje.");
       return;

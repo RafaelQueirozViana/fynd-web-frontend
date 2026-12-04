@@ -3,14 +3,30 @@ import FormInputBox from "../../../../Components/Form/FormInputBox";
 import Button from "../../../../Components/Button/Button";
 import PopupContainer from "../../../../Components/Popup/PopupContainer";
 import "./itemPopup.css";
+import useForm from "../../../../hooks/useForm";
 
-export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item }) {
+export default function ItemViewerPopup({
+  isPopupOpen,
+  togglePopupOpen,
+  item,
+}) {
   function formatarStatus(texto) {
     if (!texto) return "";
     const textoLimpo = texto.toLowerCase().replaceAll("_", " ");
     return textoLimpo.charAt(0).toUpperCase() + textoLimpo.slice(1);
   }
 
+    const ownerStructure = {
+    nome: "",
+    email: "",
+    descricao: "",
+    objectId: item.id
+  };
+
+  const {formData, handleInputChange, postFormObject} = useForm({defaultData: ownerStructure});
+
+  console.log(formData)
+  
   return (
     <PopupContainer isPopupOpen={isPopupOpen} togglePopup={togglePopupOpen}>
       <div className="object-info-box">
@@ -33,9 +49,7 @@ export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item }) 
           </div>
 
           {item.descricao && (
-            <p className="object-description">
-              Descrição: {item.descricao}
-            </p>
+            <p className="object-description">Descrição: {item.descricao}</p>
           )}
 
           <span className="bordered-status-text">
@@ -44,7 +58,7 @@ export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item }) 
         </div>
       </div>
 
-      <form action="#">
+      <form action="#" onSubmit={(event) => event.preventDefault()}>
         <div className="owner-form">
           <div className="form-top">
             <p>Você é o dono?</p>
@@ -60,13 +74,17 @@ export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item }) 
             inputId="name-input"
             type="text"
             placeholder="Ex.: Maria Oliveira"
+            name="nome"
+            onChange={handleInputChange}
           />
 
           <FormInputBox
             labelText="Contato (e-mail ou telefone) *"
             inputId="contact-input"
-            type="email"
+            type="text"
             placeholder="Ex.: maria@email.com"
+            name="email"
+            onChange={handleInputChange}
           />
 
           <FormInputBox
@@ -74,6 +92,8 @@ export default function ItemViewerPopup({ isPopupOpen, togglePopupOpen, item }) 
             inputId="detail-input"
             type="text"
             placeholder="Ex.: uma das chaves é do cadeado da bicicleta"
+            name="descricao"
+            onChange={handleInputChange}
           />
 
           <div className="buttons-container">
